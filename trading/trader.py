@@ -473,15 +473,45 @@ def save_memory(memory: dict):
     save_json(MEMORY_FILE, memory)
 
 def update_memory(trade: dict, memory: dict) -> dict:
+    """
+    Write trade to memory_v2 (TradeRecord store) with real diagnosis.
+    Also keep a lightweight summary in the legacy memory dict for backward compat.
+    """
+    from trading.trade_memory import record_from_close, diagnose_loss, save_trade_record
     pnl = trade.get("pnl_pct", 0)
+
+    # Build and save a full TradeRecord
+    pos_like = {
+        "ticker":        trade.get("ticker"),
+        "entry_price":   trade.get("entry_price", 0),
+        "shares":        trade.get("shares", 0),
+        "entry_date":    trade.get("entry_date", ""),
+        "thesis_summary": trade.get("thesis_summary", ""),
+        "catalyst":      trade.get("catalyst", ""),
+        "conviction":    trade.get("conviction", 0),
+        "sector":        trade.get("sector"),
+    }
+    exit_p = trade.get("exit_price", trade.get("entry_price", 0))
+    record = record_from_close(pos_like, exit_p, trade.get("exit_reason", ""))
+    if record:
+        if pnl < 0:
+            record = diagnose_loss(record)
+        try:
+            save_trade_record(record)
+        except Exception as e:
+            log.warning(f"[memory] Could not save TradeRecord for {trade.get('ticker')}: {e}")
+
+    # Legacy memory dict update (kept for memory_to_prompt fallback)
     if pnl < -0.05:
+        lesson = (record.lesson if record and record.lesson
+                  else f"{trade.get('ticker')} stopped out {pnl*100:.1f}% — review entry criteria.")
         memory["losing_trades"].append({
             "ticker":     trade.get("ticker"),
             "date":       trade.get("exit_date", "")[:10],
             "pnl_pct":    round(pnl, 4),
             "why_failed": trade.get("exit_reason", ""),
             "thesis":     trade.get("thesis_summary", ""),
-            "lesson":     trade.get("lesson", "Verify thesis confirmation before full sizing.")
+            "lesson":     lesson,
         })
         memory["losing_trades"] = memory["losing_trades"][-20:]
     if pnl > 0.08:
@@ -499,6 +529,16 @@ def update_memory(trade: dict, memory: dict) -> dict:
     return memory
 
 def memory_to_prompt(memory: dict) -> str:
+    """Build memory context for Claude prompt. Prefer v2 store; fall back to legacy dict."""
+    try:
+        from trading.trade_memory import memory_to_prompt_v2
+        v2 = memory_to_prompt_v2()
+        if v2 and "No significant" not in v2:
+            return v2
+    except Exception as e:
+        log.debug(f"[memory] v2 prompt unavailable: {e}")
+
+    # Legacy fallback
     parts = []
     if memory.get("losing_trades"):
         parts.append("PAST LOSING TRADES — DO NOT REPEAT:")
@@ -514,11 +554,6 @@ def memory_to_prompt(memory: dict) -> str:
                 f"Setup: {p.get('technical_setup', p.get('setup',''))} | "
                 f"Conviction: {p.get('conviction','—')}/10"
             )
-        parts.append(
-            "\nREPLICATE THESE WINNING SETUPS — when you see a current signal matching a past winner "
-            "in sector, RSI range, catalyst tier, and macro regime, increase your conviction by 1 point "
-            "and prioritise entry."
-        )
     return "\n".join(parts) if parts else "No significant trade history recorded yet."
 
 
@@ -557,20 +592,29 @@ def update_prices(portfolio: dict) -> dict:
     return portfolio
 
 def close_pos(pos: dict, reason: str) -> dict:
+    entry_p   = pos["entry_price"]
+    exit_p    = pos.get("current_price") or entry_p  # use fill; fall through only if truly missing
+    shares    = pos["shares"]
+    # Always compute pnl from fill prices — never use cached unrealised values
+    pnl_usd   = round(shares * (exit_p - entry_p), 2)
+    pnl_pct   = round((exit_p - entry_p) / entry_p, 6) if entry_p else 0.0
+    exit_val  = round(shares * exit_p, 2)
     return {
         "type":             "CLOSE",
         "ticker":           pos["ticker"],
-        "shares":           pos["shares"],
-        "entry_price":      pos["entry_price"],
-        "exit_price":       pos.get("current_price", pos["entry_price"]),
+        "shares":           shares,
+        "entry_price":      entry_p,
+        "exit_price":       exit_p,
         "cost_basis_total": pos["cost_basis_total"],
-        "exit_value":       pos.get("current_value", pos["cost_basis_total"]),
-        "pnl_usd":          pos.get("unrealised_pnl", 0),
-        "pnl_pct":          pos.get("unrealised_pct", 0),
+        "exit_value":       exit_val,
+        "pnl_usd":          pnl_usd,
+        "pnl_pct":          pnl_pct,
         "exit_reason":      reason,
         "thesis_summary":   pos.get("thesis_summary", ""),
         "catalyst":         pos.get("catalyst", ""),
         "technical_setup":  pos.get("technical_setup", ""),
+        "sector":           pos.get("sector"),
+        "conviction":       pos.get("conviction", 0),
         "entry_date":       pos.get("entry_date", ""),
         "exit_date":        datetime.utcnow().isoformat(),
         "trade_date":       datetime.utcnow().isoformat(),
@@ -780,6 +824,25 @@ def execute(decision: dict, portfolio: dict, trade_log: list) -> tuple:
             if conviction < MIN_CONVICTION:
                 log.info(f"SKIP {ticker}: conviction {conviction} < {MIN_CONVICTION}.")
                 continue
+
+            # Pre-trade memory rule check
+            try:
+                from trading.trade_memory import pre_trade_check
+                sig_ctx = {
+                    "session":             action.get("session", "regular"),
+                    "return_60d_pct":      action.get("return_60d_pct"),
+                    "stop_distance_in_atr": action.get("stop_distance_in_atr"),
+                    "vix_at_entry":        action.get("vix_at_entry"),
+                    "days_to_next_fomc":   action.get("days_to_next_fomc"),
+                }
+                allowed, blocks = pre_trade_check(sig_ctx)
+                if not allowed:
+                    for b in blocks:
+                        log.warning(f"BLOCKED {ticker} by memory rule: {b}")
+                    actions_taken.append({**action, "_blocked_by_rule": blocks})
+                    continue
+            except Exception as _e:
+                log.debug(f"[pre_trade_check] skipped: {_e}")
 
             price = fetch_price(ticker)
             if not price:
