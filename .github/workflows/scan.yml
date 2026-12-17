@@ -1,12 +1,16 @@
 name: MeritQuant Scanner & AI Trader
 
 on:
+  # Off-the-hour minutes (GitHub delays top-of-hour crons the most).
+  # UTC times chosen to land inside NYSE hours in BOTH EST and EDT:
+  #   EST: 09:37 10:47 12:17 13:47 14:37 ET   EDT: 10:37 11:47 13:17 14:47 15:37 ET
+  # GitHub may still fire hours late — trading/market_clock.py is the real gate.
   schedule:
-    - cron: '0 14 * * 1-5'
-    - cron: '0 16 * * 1-5'
-    - cron: '0 18 * * 1-5'
-    - cron: '30 13 * * 1-5'
-    - cron: '25 19 * * 1-5'
+    - cron: '37 14 * * 1-5'
+    - cron: '47 15 * * 1-5'
+    - cron: '17 17 * * 1-5'
+    - cron: '47 18 * * 1-5'
+    - cron: '37 19 * * 1-5'
 
   workflow_dispatch:
     inputs:
@@ -22,6 +26,11 @@ on:
         default: 'false'
         type: choice
         options: ['true', 'false']
+
+# One writer at a time for data/ (ledger safety). Queued, never cancelled.
+concurrency:
+  group: meritquant-state
+  cancel-in-progress: false
 
 jobs:
   scan:
@@ -69,14 +78,9 @@ jobs:
           FRED_API_KEY:      ${{ secrets.FRED_API_KEY }}
           EMAIL_USER:        ${{ secrets.EMAIL_USER }}
           EMAIL_PASS:        ${{ secrets.EMAIL_PASS }}
-          TRADE_MODE: >-
-            ${{
-              (
-                github.event.schedule == '30 13 * * 1-5' ||
-                github.event.schedule == '25 19 * * 1-5' ||
-                github.event.inputs.force_trade == 'true'
-              ) && 'true' || 'false'
-            }}
+          # Every run may trade; the code enforces market-open + one decision per session.
+          TRADE_MODE: 'true'
+          FORCE_TRADE: ${{ github.event.inputs.force_trade == 'true' && 'true' || 'false' }}
         run: PYTHONPATH=$GITHUB_WORKSPACE python trading/trader.py
 
       - name: Commit results

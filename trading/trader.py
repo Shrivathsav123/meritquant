@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """
 MeritQuant — Autonomous AI Trader
-Claude Opus 4.8 decision engine with macro brain and trade memory.
-Trade windows: 9:35 AM ET (open) and 3:30 PM ET (pre-close).
-GitHub Actions TRADE_MODE env var prevents timing drift failures.
+Claude decision engine (model: MERITQUANT_MODEL, default claude-sonnet-4-6)
+with macro brain and trade memory.
+
+Execution gates (all enforced in code, see market_clock / ledger / risk_rules):
+  • NYSE must be open now — GitHub cron runs arrive hours late, so the
+    scheduler is never trusted to mean "market open".
+  • At most one AI decision per session (AM 09:35–12:59 ET, PM 13:00–15:50 ET).
+  • Ledger replay recomputes cash every run; non-finite state is never saved.
 """
 
-import os, json, re, time, logging, io, requests
+import os, json, re, math, time, logging, io, requests
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Optional
@@ -14,6 +19,7 @@ from typing import Optional
 import anthropic
 import yfinance as yf
 from trading import email_alerts
+from trading import ledger, market_clock, risk_rules
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -55,6 +61,11 @@ FRED_API_KEY      = os.environ.get("FRED_API_KEY", "")
 # "true"  → dedicated trade window schedule fired → always trade
 # "false" → scan-only schedule fired → skip AI trader
 TRADE_MODE = os.environ.get("TRADE_MODE", "false").lower() == "true"
+FORCE_TRADE = os.environ.get("FORCE_TRADE", "false").lower() == "true"      # bypass session de-dupe
+ALLOW_OFFHOURS = os.environ.get("ALLOW_OFFHOURS", "false").lower() == "true" # testing only
+MODEL = os.environ.get("MERITQUANT_MODEL", "claude-sonnet-4-6")
+MAX_PRICE_AGE_DAYS = 5
+LAST_CLAUDE_ERROR = ""
 
 
 def get_scan_context():
@@ -210,45 +221,20 @@ def send_telegram_doc(file_bytes: bytes, filename: str, caption: str = "") -> bo
 # 2. TRADE WINDOW CHECK  (fix: TRADE_MODE env var + ±15 min buffer)
 # ─────────────────────────────────────────────────────────────────────────────
 def is_trade_window() -> bool:
+    """Should the trader step run at all?
+
+    TRADE_MODE=true (set by the workflow) → yes; main() then applies the real
+    gates (market open, one decision per session). Without TRADE_MODE (local
+    runs) → only inside an AM/PM decision session, DST-correct.
     """
-    Returns True when AI trader should execute decisions.
-
-    Priority 1: TRADE_MODE env var (set by GitHub Actions workflow).
-      - Dedicated trade-window crons set TRADE_MODE=true
-      - Scan-only crons set TRADE_MODE=false
-      This eliminates GitHub Actions timing drift as a failure mode.
-
-    Priority 2: Time-based fallback with ±15 min buffer around
-      9:35 AM ET (open) and 3:30 PM ET (pre-close).
-      Handles manual workflow_dispatch runs and local execution.
-    """
-    # Hard override from workflow scheduler
-    if TRADE_MODE:
-        log.info("TRADE_MODE=true — proceeding with AI trade decisions.")
+    if TRADE_MODE or FORCE_TRADE:
+        log.info("TRADE_MODE=true — trader step enabled.")
         return True
-
-    # Time-based fallback
-    ET = timezone(timedelta(hours=-4))   # EDT (UTC-4); change to -5 Nov–Mar
-    now_et = datetime.now(ET)
-
-    if now_et.weekday() >= 5:            # Saturday=5, Sunday=6
-        log.info("Weekend — markets closed. Skipping.")
-        return False
-
-    now_min   = now_et.hour * 60 + now_et.minute
-    OPEN_WIN  = 9  * 60 + 35            # 575 minutes
-    CLOSE_WIN = 15 * 60 + 30            # 930 minutes
-    BUFFER    = 15                       # ±15 min handles GH Actions drift
-
-    in_open  = abs(now_min - OPEN_WIN)  <= BUFFER
-    in_close = abs(now_min - CLOSE_WIN) <= BUFFER
-
-    if in_open or in_close:
-        label = "OPEN" if in_open else "PRE-CLOSE"
-        log.info(f"Trade window: {label} at {now_et.strftime('%H:%M')} ET")
+    session = market_clock.current_session()
+    if session:
+        log.info(f"Inside {session} decision session.")
         return True
-
-    log.info(f"Scan-only window at {now_et.strftime('%H:%M')} ET — skipping AI trades.")
+    log.info(f"Outside decision sessions ({market_clock.now_et().strftime('%a %H:%M')} ET) — skipping.")
     return False
 
 
@@ -271,11 +257,28 @@ def fetch_fred(series_id: str) -> Optional[float]:
     return None
 
 def fetch_price(ticker: str) -> Optional[float]:
-    """Fetch latest close from Yahoo Finance."""
+    """Latest valid price from Yahoo Finance, or None.
+
+    Rejects NaN / zero / negative closes and bars older than MAX_PRICE_AGE_DAYS.
+    A bad price returning None is safe (the trade is skipped); a bad price
+    returning NaN corrupts the ledger — that is what killed the books on 6 Oct.
+    """
     try:
-        hist = yf.Ticker(ticker).history(period="2d")
-        if not hist.empty:
-            return float(hist["Close"].iloc[-1])
+        hist = yf.Ticker(ticker).history(period="5d")
+        if hist is None or hist.empty:
+            return None
+        hist = hist[hist["Close"].notna() & (hist["Close"] > 0)]
+        if hist.empty:
+            log.warning(f"Yahoo {ticker}: no valid closes (NaN/zero)")
+            return None
+        px = float(hist["Close"].iloc[-1])
+        last = hist.index[-1]
+        last = last.tz_convert("UTC") if last.tzinfo else last.tz_localize("UTC")
+        age = (datetime.now(timezone.utc) - last.to_pydatetime()).days
+        if age > MAX_PRICE_AGE_DAYS:
+            log.warning(f"Yahoo {ticker}: stale price ({age}d old)")
+            return None
+        return px if ledger.valid_price(px) else None
     except Exception as e:
         log.warning(f"Yahoo {ticker}: {e}")
     return None
@@ -612,7 +615,7 @@ def update_prices(portfolio: dict) -> dict:
     now = datetime.utcnow()
     for pos in portfolio.get("positions", []):
         price = fetch_price(pos["ticker"])
-        if price:
+        if ledger.valid_price(price):
             pos["current_price"]  = price
             pos["current_value"]  = price * pos["shares"]
             pos["unrealised_pnl"] = pos["current_value"] - pos["cost_basis_total"]
@@ -699,7 +702,8 @@ def run_sl_tp(portfolio: dict, trade_log: list, memory: dict, macro: dict = None
 # ─────────────────────────────────────────────────────────────────────────────
 # 6. CLAUDE OPUS 4.8 DECISION ENGINE
 # ─────────────────────────────────────────────────────────────────────────────
-def build_prompt(signals: list, macro: dict, portfolio: dict, memory: dict) -> str:
+def build_prompt(signals: list, macro: dict, portfolio: dict, memory: dict,
+                 trade_log: Optional[list] = None) -> str:
     ind = macro.get("indicators", {})
 
     def v(key):
@@ -778,7 +782,10 @@ def build_prompt(signals: list, macro: dict, portfolio: dict, memory: dict) -> s
         )
     sig_block = "TOP SIGNALS (Scanner → Balance Sheet → Technical → Pattern):\n" + "\n".join(rows)
 
-    window = "PRE-CLOSE (3:30 PM ET)" if datetime.utcnow().hour >= 19 else "OPEN (9:35 AM ET)"
+    session = market_clock.current_session() or "OFF-HOURS"
+    window = {"AM": "MORNING SESSION", "PM": "AFTERNOON SESSION"}.get(session, session)
+    window += f" ({market_clock.now_et().strftime('%H:%M')} ET)"
+    rules_block = risk_rules.prompt_block(portfolio, trade_log or [])
 
     return get_scan_context() + "\n\n" + f"""You are the Head of Quantitative Equity Strategy at MeritQuant — managing a ${PORTFOLIO_SIZE:,.0f} institutional paper portfolio modelled on an NGO endowment trust. Trade window: {window}.
 
@@ -808,8 +815,9 @@ SECTOR ROTATION — MACRO-DRIVEN EXITS (use exact indicator values shown above):
 • VIX > 25 → EXIT all equity longs except hedges. This is a risk-off event.
 • DXY > 104 → EXIT growth tech, exporters, international. ENTER domestic defensives.
 • DXY < 101 → EXIT domestic retailers. ENTER multinationals, commodities, gold miners.
-• TNX (10Y yield) above 4.5% and RISING → EXIT high-P/E growth and semis. ENTER financials (JPM, GS), energy.
-• TNX falling below 4.0% → EXIT financials/banks. ENTER growth tech, biotech, semis.
+• TNX (10Y yield) above 4.5% and RISING → no NEW high-P/E growth/semis entries; prefer financials (JPM, GS), energy.
+  Existing positions are exited on their own stop/thesis — a TNX level alone is not an exit trigger.
+• TNX falling below 4.0% → no NEW financials/banks entries; prefer growth tech, biotech, semis.
 • HY credit spread > 350bps → EXIT all risk-on equity longs. Max defensive positioning.
 • RISK-OFF or CAUTION regime → EXIT all non-hedge equity longs immediately.
 
@@ -821,6 +829,8 @@ WHEN TO HOLD A WINNER:
 FOR EACH OPEN POSITION, your response must explicitly state:
   → HOLD: [specific upcoming catalyst] / [macro alignment confirmation with exact metric]
   → EXIT: [specific trigger — which macro signal, which catalyst expiry, which pullback rule]
+
+{rules_block}
 
 {macro_block}
 
@@ -907,9 +917,9 @@ def call_claude(prompt: str) -> Optional[dict]:
     )
     raw = ""
     try:
-        log.info("Calling Claude Sonnet 4.6...")
+        log.info(f"Calling {MODEL}...")
         msg = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=MODEL,
             max_tokens=8000,
             system=system,
             messages=[{"role": "user", "content": prompt}]
@@ -929,6 +939,8 @@ def call_claude(prompt: str) -> Optional[dict]:
         log.error(f"JSON parse error: {e}")
         log.error(f"Raw response (first 500 chars): {raw[:500]}")
     except Exception as e:
+        global LAST_CLAUDE_ERROR
+        LAST_CLAUDE_ERROR = str(e)
         log.error(f"Claude API error: {e}")
     return None
 
@@ -938,6 +950,7 @@ def call_claude(prompt: str) -> Optional[dict]:
 # ─────────────────────────────────────────────────────────────────────────────
 def execute(decision: dict, portfolio: dict, trade_log: list) -> tuple:
     actions_taken = []
+    rejected = []
     held_tickers  = {p["ticker"] for p in portfolio.get("positions", [])}
 
     for action in decision.get("actions", []):
@@ -956,15 +969,20 @@ def execute(decision: dict, portfolio: dict, trade_log: list) -> tuple:
             if len(portfolio["positions"]) >= MAX_OPEN_POSITIONS:
                 log.warning(f"SKIP {ticker}: max positions reached.")
                 continue
-            if portfolio["cash"] < size_usd:
+            if not ledger.finite(portfolio.get("cash")) or portfolio["cash"] < size_usd:
                 log.warning(f"SKIP {ticker}: insufficient cash.")
                 continue
             if conviction < MIN_CONVICTION:
                 log.info(f"SKIP {ticker}: conviction {conviction} < {MIN_CONVICTION}.")
                 continue
+            ok, why = risk_rules.entry_allowed(ticker, portfolio, trade_log)
+            if not ok:
+                log.info(f"SKIP {ticker}: {why}")
+                rejected.append({"ticker": ticker, "action": "ENTER", "reason": why})
+                continue
 
             price = fetch_price(ticker)
-            if not price:
+            if not ledger.valid_price(price):
                 log.error(f"SKIP {ticker}: price unavailable.")
                 continue
 
@@ -999,7 +1017,17 @@ def execute(decision: dict, portfolio: dict, trade_log: list) -> tuple:
         elif act == "EXIT":
             for i, pos in enumerate(portfolio["positions"]):
                 if pos["ticker"] == ticker:
-                    price = fetch_price(ticker) or pos.get("current_price", pos["entry_price"])
+                    ok, why = risk_rules.exit_allowed(pos)
+                    if not ok:
+                        log.info(f"SKIP EXIT {ticker}: {why}")
+                        rejected.append({"ticker": ticker, "action": "EXIT", "reason": why})
+                        break
+                    price = fetch_price(ticker)
+                    if not ledger.valid_price(price):
+                        price = pos.get("current_price")
+                    if not ledger.valid_price(price):
+                        log.error(f"SKIP EXIT {ticker}: no valid price — position kept.")
+                        break
                     pos.update({
                         "current_price":  price,
                         "current_value":  price * pos["shares"],
@@ -1016,6 +1044,8 @@ def execute(decision: dict, portfolio: dict, trade_log: list) -> tuple:
                     log.info(f"EXIT {ticker}: P&L {pos['unrealised_pct']*100:+.1f}%")
                     break
 
+    if rejected:
+        decision["rejected_by_rules"] = rejected
     return portfolio, trade_log, actions_taken
 
 
@@ -1730,10 +1760,46 @@ def session_msg(decision: dict, portfolio: dict, actions: list,
 # ─────────────────────────────────────────────────────────────────────────────
 # 11. MAIN ORCHESTRATOR
 # ─────────────────────────────────────────────────────────────────────────────
+def persist(portfolio: dict, trade_log: list, memory: dict):
+    """Single save path. Refuses to write non-finite state."""
+    ledger.assert_finite_state(portfolio)
+    save_json(POSITIONS_FILE, portfolio)
+    sync_portfolio_json(portfolio)
+    save_json(TRADE_LOG_FILE, trade_log)
+    save_memory(memory)
+
+
+def reconcile_books(portfolio: dict, trade_log: list) -> bool:
+    """Repair NaN fills, recompute cash from the ledger. Returns False if unsafe to trade."""
+    repairs, unresolved = ledger.repair_trade_log(trade_log)
+    for r in repairs:
+        log.warning(f"LEDGER REPAIR: {r}")
+    if unresolved:
+        msg = "; ".join(unresolved)
+        log.error(f"LEDGER UNRESOLVED: {msg}")
+        send_telegram(f"🛑 <b>MeritQuant</b>: ledger has unresolved bad prices — trading halted.\n{msg}")
+        return False
+    try:
+        issues = ledger.reconcile(portfolio, trade_log)
+    except ledger.LedgerError as e:
+        log.error(f"LEDGER ERROR: {e}")
+        send_telegram(f"🛑 <b>MeritQuant</b>: ledger error — trading halted.\n{e}")
+        return False
+    for i in issues:
+        log.warning(f"RECONCILE: {i}")
+    if repairs or issues:
+        send_telegram("🔧 <b>MeritQuant ledger reconciled</b>\n" + "\n".join((repairs + issues)[:15]))
+    perf = ledger.performance_summary(portfolio, trade_log)
+    log.info(f"Books: equity ${perf['equity']:,.2f} | cash ${perf['cash']:,.2f} | "
+             f"vs $183k {perf['return_vs_183k_pct']:+.2f}%")
+    return True
+
+
 def main():
     log.info("=" * 60)
     log.info("MeritQuant AI Trader — session start")
-    log.info(f"TRADE_MODE={TRADE_MODE} | UTC={datetime.utcnow().strftime('%H:%M')}")
+    log.info(f"TRADE_MODE={TRADE_MODE} FORCE_TRADE={FORCE_TRADE} | "
+             f"UTC={datetime.utcnow().strftime('%H:%M')} | ET={market_clock.now_et().strftime('%a %H:%M')}")
     log.info("=" * 60)
 
     if not is_trade_window():
@@ -1748,11 +1814,41 @@ def main():
     trade_log = load_trade_log()
     memory    = load_memory()
 
+    # ── Gate 1: books must reconcile ────────────────────────────────────────
+    if not reconcile_books(portfolio, trade_log):
+        return
+    persist(portfolio, trade_log, memory)
+
+    # ── Gate 2: market must actually be open ────────────────────────────────
+    if not (market_clock.is_market_open() or ALLOW_OFFHOURS):
+        log.info(f"Market closed at {market_clock.now_et().strftime('%a %Y-%m-%d %H:%M')} ET "
+                 f"— books reconciled, no trading.")
+        return
+
+    # Refresh prices, then mechanical exits. Saved BEFORE the AI call so stops
+    # are never lost when the Claude API is unavailable.
+    portfolio = update_prices(portfolio)
+    macro = build_macro_context()
+    portfolio, trade_log, memory, auto_exits = run_sl_tp(portfolio, trade_log, memory, macro)
+    portfolio["total_value"] = portfolio["cash"] + sum(
+        p.get("current_value", p["cost_basis_total"]) for p in portfolio["positions"])
+    persist(portfolio, trade_log, memory)
+    for ticker, reason, pnl in auto_exits:
+        send_telegram(sl_tp_msg(ticker, reason, pnl))
+        time.sleep(1)
+
+    # ── Gate 3: one AI decision per session ────────────────────────────────
+    key = market_clock.session_key() or ("FORCED" if (FORCE_TRADE or ALLOW_OFFHOURS) else None)
+    done = portfolio.setdefault("decision_sessions", [])
+    if key is None:
+        log.info("Market open but outside AM/PM decision sessions — stops checked, no AI call.")
+        return
+    if key in done and not FORCE_TRADE:
+        log.info(f"Decision already made for session {key} — stops checked, no AI call.")
+        return
+
     if not signals:
         log.warning("No signals file — running with empty signal list.")
-
-    # Build macro context
-    macro = build_macro_context()
 
     # Enrich signals with balance sheet data (3-tier: EDGAR → yfinance BS → yfinance info)
     log.info("Fetching balance sheet data...")
@@ -1766,25 +1862,18 @@ def main():
         s["bs_summary"] = bs.get("summary", "")
         time.sleep(0.15)  # respect SEC EDGAR rate limits
 
-    # Refresh prices on open positions
-    portfolio = update_prices(portfolio)
-
-    # Auto SL / TP check (includes trailing stop and RISK-OFF regime exit)
-    portfolio, trade_log, memory, auto_exits = run_sl_tp(portfolio, trade_log, memory, macro)
-    for ticker, reason, pnl in auto_exits:
-        send_telegram(sl_tp_msg(ticker, reason, pnl))
-        time.sleep(1)
-
-    # Claude Opus decision
-    prompt   = build_prompt(signals, macro, portfolio, memory)
+    prompt   = build_prompt(signals, macro, portfolio, memory, trade_log)
     decision = call_claude(prompt)
 
     if not decision:
-        send_telegram("⚠️ <b>MeritQuant</b>: Claude returned no valid decision. Manual review required.")
-        log.error("No valid decision — sending fallback summary email.")
+        credit = "credit balance is too low" in LAST_CLAUDE_ERROR.lower()
+        headline = ("Anthropic API credits exhausted — top up at console.anthropic.com → Plans & Billing."
+                    if credit else "Claude returned no valid decision.")
+        send_telegram(f"⚠️ <b>MeritQuant</b>: {headline} Stops/targets were still checked and saved.")
+        log.error(f"No valid decision — {headline}")
         fallback = {
             "regime": macro.get("regime", "UNKNOWN"),
-            "market_assessment": "AI decision engine unavailable — check Anthropic API credits at console.anthropic.com → Plans & Billing.",
+            "market_assessment": f"AI decision engine unavailable — {headline}",
             "memory_applied": "—",
             "portfolio_notes": f"Portfolio value ${portfolio.get('total_value',0):,.0f} | Cash ${portfolio.get('cash',0):,.0f} | {len(portfolio.get('positions',[]))} open positions.",
             "actions": [],
@@ -1794,12 +1883,15 @@ def main():
 
     # Execute
     portfolio, trade_log, actions_taken = execute(decision, portfolio, trade_log)
+    for r in decision.get("rejected_by_rules", []):
+        log.info(f"RULE REJECT {r['action']} {r['ticker']}: {r['reason']}")
 
-    # Persist state
-    save_json(POSITIONS_FILE, portfolio)
-    sync_portfolio_json(portfolio)
-    save_json(TRADE_LOG_FILE, trade_log)
-    save_memory(memory)
+    # Re-verify books after execution, then persist
+    if not reconcile_books(portfolio, trade_log):
+        return
+    done.append(key)
+    portfolio["decision_sessions"] = done[-20:]
+    persist(portfolio, trade_log, memory)
 
     # Individual trade alerts
     for a in actions_taken:
@@ -1814,6 +1906,7 @@ def main():
             bs = fetch_balance_sheet(pos.get("ticker", ""))
             pos["balance_sheet_read"] = bs.get("summary", "")
             time.sleep(0.15)
+    persist(portfolio, trade_log, memory)
 
     # Generate and send reports
     ts         = datetime.utcnow().strftime("%Y%m%d_%H%M")
@@ -1834,7 +1927,8 @@ def main():
     send_telegram(session_msg(decision, portfolio, actions_taken, auto_exits, macro))
     email_alerts.send_session_summary(decision, portfolio, macro, actions_taken, auto_exits, pdf_bytes, xlsx_bytes)
 
-    log.info(f"Session complete — actions={len(actions_taken)}, auto_exits={len(auto_exits)}")
+    log.info(f"Session complete — actions={len(actions_taken)}, auto_exits={len(auto_exits)}, "
+             f"rule_rejects={len(decision.get('rejected_by_rules', []))}")
     log.info("=" * 60)
 
 
