@@ -1,5 +1,1893 @@
 [
   {
+    "ticker": "TSLA",
+    "name": "Tesla Inc",
+    "score": 8,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u2705 Golden Cross active",
+      "\u26a0\ufe0f Below 200MA",
+      "\ud83c\udf1f Fib 61.8%: $373.43",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 374.21,
+      "ma50": 381.2,
+      "ma200": 379.13,
+      "ma_signal": "\u26a0\ufe0f Below 200MA",
+      "cross": "\u2705 Golden Cross active",
+      "near_200ma": "\ud83d\udccd At 200MA"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83c\udf1f Fib 61.8%: $373.43",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "STRONG BUY",
+    "conviction": "HIGH",
+    "v2_patterns": [
+      {
+        "pattern": "FVG",
+        "direction": "LONG",
+        "fvg_top": 326.1499938964844,
+        "fvg_bottom": 323.0,
+        "midpoint": 324.5749969482422,
+        "size_pct": 0.959,
+        "bars_ago": 92,
+        "entry_price": 324.57,
+        "stop_price": 322.68,
+        "target_1": 342.46,
+        "target_2": 358.76,
+        "target_3": 376.7,
+        "risk_reward": 9.42,
+        "gates_cleared": 3,
+        "max_gates": 9,
+        "thesis": "Bullish FVG 323.00\u2013326.15 (0.959%). Fresh (92 bars ago), unfilled. Entry midpoint 324.57.",
+        "drawings": [
+          {
+            "type": "rectangle",
+            "top": 326.1499938964844,
+            "bottom": 323.0,
+            "color": "cyan",
+            "label": "FVG Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 324.5749969482422,
+            "color": "cyan",
+            "label": "FVG Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 322.677,
+            "color": "red",
+            "label": "FVG Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 342.4574935913086,
+            "color": "green",
+            "label": "FVG TP1"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 358.76499328613284,
+            "color": "lime",
+            "label": "FVG TP2"
+          }
+        ],
+        "symbol": "TSLA",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "FIBONACCI",
+        "direction": "LONG",
+        "swing_low": 358.93,
+        "swing_high": 381.11,
+        "move_pct": 6.18,
+        "golden_pocket_top": 367.4,
+        "golden_pocket_bot": 366.69,
+        "fib_786_stop": 363.68,
+        "ext_1272": 387.14,
+        "ext_1618": 394.82,
+        "ext_2618": 417.0,
+        "in_pocket": false,
+        "entry_price": 367.05,
+        "stop_price": 363.31,
+        "target_1": 381.11,
+        "target_2": 394.82,
+        "target_3": 417.0,
+        "risk_reward": 3.76,
+        "gates_cleared": 2,
+        "max_gates": 4,
+        "thesis": "Fibonacci golden pocket 61.8%\u201365%: swing 358.93\u2192381.11 (+6.2%). Golden pocket 366.69\u2013367.40. Approaching zone. Entry 367.05, stop below 78.6% at 363.31. TP1 prior high 381.11, TP2 161.8% 394.82, TP3 261.8% 417.00.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 381.1099853515625,
+            "color": "white",
+            "label": "0% Swing High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 372.63722814941406,
+            "color": "gray",
+            "label": "38.2%"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 370.0199890136719,
+            "color": "gray",
+            "label": "50.0%"
+          },
+          {
+            "type": "rectangle",
+            "top": 367.4027498779297,
+            "bottom": 366.6929901123047,
+            "color": "gold",
+            "label": "Golden Pocket 61.8\u201365%"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 367.4027498779297,
+            "color": "gold",
+            "label": "61.8% Entry Top"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 366.6929901123047,
+            "color": "gold",
+            "label": "65.0% Entry Bot"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 363.6765111083984,
+            "color": "red",
+            "label": "78.6% Invalidation"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 358.92999267578125,
+            "color": "white",
+            "label": "100% Swing Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 381.1099853515625,
+            "color": "green",
+            "label": "TP1: Prior High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 394.8172208251953,
+            "color": "lime",
+            "label": "TP2: 161.8%"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 416.99721350097656,
+            "color": "white",
+            "label": "TP3: 261.8%"
+          }
+        ],
+        "symbol": "TSLA",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "FVG",
+    "top_pattern_gates": 3,
+    "news_signals": [
+      {
+        "title": "Ford Jumps 6%, Outstrips GM and Tesla on Q2 Earnings Beat, Raised 2026 Guidance, Citi Upgrade - 24/7 Wall St.",
+        "source": "News",
+        "score": 4,
+        "bull": true
+      },
+      {
+        "title": "Tesla stock price forecast: TSLA plunges 12% as SpaceX merger talks end - Beinsure",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583709"
+  },
+  {
+    "ticker": "CRM",
+    "name": "Salesforce",
+    "score": 7,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u2705 Golden Cross active",
+      "\u26a0\ufe0f Below 200MA",
+      "\ud83d\udccd Near Support: $153.53",
+      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
+    ],
+    "ma": {
+      "price": 158.08,
+      "ma50": 209.12,
+      "ma200": 196.85,
+      "ma_signal": "\u26a0\ufe0f Below 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83d\udccd Near Support: $153.53",
+      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
+    ],
+    "fundamentals": {},
+    "buy_rating": "STRONG BUY",
+    "conviction": "HIGH",
+    "v2_patterns": [
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "REGULAR_BULLISH",
+        "low1_price": 179.92,
+        "low1_rsi": 26.54,
+        "low2_price": 167.88,
+        "low2_rsi": 29.58,
+        "entry_price": 158.07,
+        "stop_price": 167.04,
+        "target_1": 200.39,
+        "target_2": 206.4,
+        "target_3": 216.42,
+        "risk_reward": 0.0,
+        "gates_cleared": 3,
+        "max_gates": 4,
+        "thesis": "REGULAR BULLISH: Price 179.92\u2192167.88 (LL), RSI 26.5\u219229.6 (HL). RSI=29.6 \u2014 oversold. Entry 158.07, stop 167.04, TP1 200.39, R:R 0.0.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 167.8800048828125,
+            "color": "yellow",
+            "label": "REGULAR_BULLISH \u2014 RSI 30"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 167.04060485839844,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 200.38999938964844,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "CRM",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "DIVERGENCE",
+    "top_pattern_gates": 3,
+    "news_signals": [
+      {
+        "title": "Salesforce climbs on earnings beat as company commits $50 billion for buybacks - CNBC",
+        "source": "News",
+        "score": 4,
+        "bull": true
+      },
+      {
+        "title": "Salesforce posts Q2 FY2027 earnings beat, raises full-year revenue guidance - Quartz",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583721"
+  },
+  {
+    "ticker": "PLTR",
+    "name": "Palantir Technologies",
+    "score": 6,
+    "max": 12,
+    "signals": [
+      "\u2705 Golden Cross active",
+      "\u2705 Above 200MA",
+      "A/D rising \u2014 institutions loading",
+      "\ud83d\ude80 Testing Resistance: $194.10",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 193.99,
+      "ma50": 180.43,
+      "ma200": 157.59,
+      "ma_signal": "\u2705 Above 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [
+      "\ud83d\ude80 Testing Resistance: $194.10",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "STRONG BUY",
+    "conviction": "HIGH",
+    "v2_patterns": [
+      {
+        "pattern": "CHOCH",
+        "direction": "LONG",
+        "sweep_low": 142.28,
+        "choch_level": 167.13,
+        "displacement_high": 182.37,
+        "fib_50": 162.32,
+        "fib_618": 167.06,
+        "entry_type": "OB_AGGRESSIVE",
+        "entry_price": 160.63,
+        "stop_price": 142.14,
+        "target_1": 182.37,
+        "target_2": 194.4,
+        "target_3": 206.42,
+        "risk_reward": 1.18,
+        "gates_cleared": 4,
+        "max_gates": 5,
+        "thesis": "Bullish CHoCH: liquidity swept at 142.28. Body close above internal high 167.13 \u2014 wick rejection not accepted. Displacement to 182.37. 50% discount line at 162.32. OB aggressive entry 160.63. Stop 1 tick below sweep low 142.14. TP1=182.37 (disp high), TP2=194.40 (ext liq), TP3=206.42 (HTF POI).",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 167.1300048828125,
+            "color": "yellow",
+            "label": "CHoCH Level"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 142.27999877929688,
+            "color": "red",
+            "label": "Sweep Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 162.3249969482422,
+            "color": "blue",
+            "label": "50% Discount Line"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 167.05561651611328,
+            "color": "cyan",
+            "label": "61.8% FVG Zone"
+          },
+          {
+            "type": "rectangle",
+            "top": 162.3249969482422,
+            "bottom": 142.27999877929688,
+            "color": "green",
+            "label": "Discount Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 160.63499450683594,
+            "color": "lime",
+            "label": "CHoCH Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 142.1377187805176,
+            "color": "red",
+            "label": "Hard Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 182.3699951171875,
+            "color": "green",
+            "label": "TP1 Disp High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 194.3969940185547,
+            "color": "green",
+            "label": "TP2 Ext Liq"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 206.4239929199219,
+            "color": "lime",
+            "label": "TP3 HTF POI"
+          }
+        ],
+        "symbol": "PLTR",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "FVG",
+        "direction": "LONG",
+        "fvg_top": 158.25,
+        "fvg_bottom": 126.96499633789062,
+        "midpoint": 142.6074981689453,
+        "size_pct": 19.233,
+        "bars_ago": 95,
+        "entry_price": 142.61,
+        "stop_price": 126.84,
+        "target_1": 166.16,
+        "target_2": 174.08,
+        "target_3": 182.78,
+        "risk_reward": 1.49,
+        "gates_cleared": 3,
+        "max_gates": 9,
+        "thesis": "Bullish FVG 126.96\u2013158.25 (19.233%). Fresh (95 bars ago), unfilled. Entry midpoint 142.61.",
+        "drawings": [
+          {
+            "type": "rectangle",
+            "top": 158.25,
+            "bottom": 126.96499633789062,
+            "color": "cyan",
+            "label": "FVG Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 142.6074981689453,
+            "color": "cyan",
+            "label": "FVG Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 126.83803134155274,
+            "color": "red",
+            "label": "FVG Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 166.1625,
+            "color": "green",
+            "label": "FVG TP1"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 174.07500000000002,
+            "color": "lime",
+            "label": "FVG TP2"
+          }
+        ],
+        "symbol": "PLTR",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "CHOCH",
+    "top_pattern_gates": 4,
+    "news_signals": [
+      {
+        "title": "Palantir Q2 2026 earnings: Revenue up 93%, guidance raised - Yahoo Finance",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583724"
+  },
+  {
+    "ticker": "MSFT",
+    "name": "Microsoft Corporation",
+    "score": 6,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u2705 Golden Cross active",
+      "\u26a0\ufe0f Below 200MA",
+      "\u26a1 Bullish RSI Divergence",
+      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
+    ],
+    "ma": {
+      "price": 439.61,
+      "ma50": 503.25,
+      "ma200": 449.19,
+      "ma_signal": "\u26a0\ufe0f Below 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\u26a1 Bullish RSI Divergence",
+      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
+    ],
+    "fundamentals": {},
+    "buy_rating": "STRONG BUY",
+    "conviction": "HIGH",
+    "v2_patterns": [
+      {
+        "pattern": "FVG",
+        "direction": "LONG",
+        "fvg_top": 449.3299865722656,
+        "fvg_bottom": 401.25,
+        "midpoint": 425.2899932861328,
+        "size_pct": 10.658,
+        "bars_ago": 98,
+        "entry_price": 425.29,
+        "stop_price": 400.85,
+        "target_1": 471.8,
+        "target_2": 494.26,
+        "target_3": 518.98,
+        "risk_reward": 1.9,
+        "gates_cleared": 3,
+        "max_gates": 9,
+        "thesis": "Bullish FVG 401.25\u2013449.33 (10.658%). Fresh (98 bars ago), unfilled. Entry midpoint 425.29.",
+        "drawings": [
+          {
+            "type": "rectangle",
+            "top": 449.3299865722656,
+            "bottom": 401.25,
+            "color": "cyan",
+            "label": "FVG Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 425.2899932861328,
+            "color": "cyan",
+            "label": "FVG Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 400.84875,
+            "color": "red",
+            "label": "FVG Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 471.7964859008789,
+            "color": "green",
+            "label": "FVG TP1"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 494.26298522949224,
+            "color": "lime",
+            "label": "FVG TP2"
+          }
+        ],
+        "symbol": "MSFT",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "FVG",
+    "top_pattern_gates": 3,
+    "news_signals": [
+      {
+        "title": "The next phase of the Microsoft-OpenAI partnership - The Official Microsoft Blog",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583726"
+  },
+  {
+    "ticker": "META",
+    "name": "Meta Platforms",
+    "score": 6,
+    "max": 12,
+    "signals": [
+      "\u2705 Golden Cross active",
+      "\u2705 Above 200MA",
+      "\ud83d\ude80 Testing Resistance: $712.45",
+      "\ud83d\udcc8 Uptrend: Higher Highs & Lows"
+    ],
+    "ma": {
+      "price": 706.25,
+      "ma50": 649.92,
+      "ma200": 627.82,
+      "ma_signal": "\u2705 Above 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83d\ude80 Testing Resistance: $712.45",
+      "\ud83d\udcc8 Uptrend: Higher Highs & Lows",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "STRONG BUY",
+    "conviction": "HIGH",
+    "v2_patterns": [
+      {
+        "pattern": "CHOCH",
+        "direction": "LONG",
+        "sweep_low": 558.68,
+        "choch_level": 648.45,
+        "displacement_high": 688.0,
+        "fib_50": 623.34,
+        "fib_618": 638.6,
+        "entry_type": "OB_AGGRESSIVE",
+        "entry_price": 620.11,
+        "stop_price": 558.12,
+        "target_1": 688.0,
+        "target_2": 726.8,
+        "target_3": 765.59,
+        "risk_reward": 1.1,
+        "gates_cleared": 4,
+        "max_gates": 5,
+        "thesis": "Bullish CHoCH: liquidity swept at 558.68. Body close above internal high 648.45 \u2014 wick rejection not accepted. Displacement to 688.00. 50% discount line at 623.34. OB aggressive entry 620.11. Stop 1 tick below sweep low 558.12. TP1=688.00 (disp high), TP2=726.80 (ext liq), TP3=765.59 (HTF POI).",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 648.4500122070312,
+            "color": "yellow",
+            "label": "CHoCH Level"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 558.6799926757812,
+            "color": "red",
+            "label": "Sweep Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 623.3399963378906,
+            "color": "blue",
+            "label": "50% Discount Line"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 638.5997572021485,
+            "color": "cyan",
+            "label": "61.8% FVG Zone"
+          },
+          {
+            "type": "rectangle",
+            "top": 623.3399963378906,
+            "bottom": 558.6799926757812,
+            "color": "green",
+            "label": "Discount Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 620.1099853515625,
+            "color": "lime",
+            "label": "CHoCH Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 558.1213126831054,
+            "color": "red",
+            "label": "Hard Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 688.0,
+            "color": "green",
+            "label": "TP1 Disp High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 726.7960021972656,
+            "color": "green",
+            "label": "TP2 Ext Liq"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 765.5920043945313,
+            "color": "lime",
+            "label": "TP3 HTF POI"
+          }
+        ],
+        "symbol": "META",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "FVG",
+        "direction": "LONG",
+        "fvg_top": 561.4000244140625,
+        "fvg_bottom": 553.8699951171875,
+        "midpoint": 557.635009765625,
+        "size_pct": 1.347,
+        "bars_ago": 81,
+        "entry_price": 557.64,
+        "stop_price": 553.32,
+        "target_1": 589.47,
+        "target_2": 617.54,
+        "target_3": 648.42,
+        "risk_reward": 7.37,
+        "gates_cleared": 3,
+        "max_gates": 9,
+        "thesis": "Bullish FVG 553.87\u2013561.40 (1.347%). Fresh (81 bars ago), unfilled. Entry midpoint 557.64.",
+        "drawings": [
+          {
+            "type": "rectangle",
+            "top": 561.4000244140625,
+            "bottom": 553.8699951171875,
+            "color": "cyan",
+            "label": "FVG Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 557.635009765625,
+            "color": "cyan",
+            "label": "FVG Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 553.3161251220703,
+            "color": "red",
+            "label": "FVG Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 589.4700256347656,
+            "color": "green",
+            "label": "FVG TP1"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 617.5400268554688,
+            "color": "lime",
+            "label": "FVG TP2"
+          }
+        ],
+        "symbol": "META",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "CHOCH",
+    "top_pattern_gates": 4,
+    "news_signals": [
+      {
+        "title": "Nebius secures up to $27bn AI infrastructure contract from Meta - Data Center Dynamics",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "Corning and Meta Announce Multiyear, up to $6 Billion Agreement to Accelerate US Data Center Buildout - Corning Incorporated - Investor Relations",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "AMD and Meta announce $60B, 6 GW AI partnership - Jon Peddie",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "Pentagon Hands Meta-Backed Scale AI $500 Million Contract, 5 Times Last Year's Deal - Forbes",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583729"
+  },
+  {
+    "ticker": "LRCX",
+    "name": "Lam Research",
+    "score": 5,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 197.43,
+      "ma50": 224.8,
+      "ma200": 279.49,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "GANN",
+        "direction": "LONG",
+        "anchor_low": 171.21,
+        "anchor_low_bar": 123,
+        "anchor_high": 438.5,
+        "anchor_high_bar": 6,
+        "atr": 10.76,
+        "bull_angle_now": 192.73,
+        "bear_angle_now": -841.85,
+        "intersection_price": -389.12,
+        "bars_to_intersection": -54.1,
+        "liquidity_sweep": true,
+        "confluence": "4/5",
+        "entry_price": 192.73,
+        "stop_price": 170.7,
+        "target_1": 214.25,
+        "target_2": 208.15,
+        "target_3": 438.5,
+        "risk_reward": 0.98,
+        "gates_cleared": 3,
+        "max_gates": 5,
+        "thesis": "Gann 1\u00d71 dual-anchor: bullish from structural low 171.21 + bearish from high 438.50. Price-Time square at -389.12 (in -54 bars). ATR=10.76. Liquidity swept \u2014 hidden demand. Confluence 4/5. Entry at bull angle 192.73, stop 170.70 (below sweep). TP1 at 2\u00d71 angle 214.25, TP2 208.15, TP3 structural high 438.50.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 192.72850646972657,
+            "color": "cyan",
+            "label": "Gann 1\u00d71 Bull Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": -841.8507354736328,
+            "color": "orange",
+            "label": "Gann 1\u00d71 Bear Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": -389.1166137695312,
+            "color": "yellow",
+            "label": "Gann Square Point (-54 bars)"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 171.2100067138672,
+            "color": "white",
+            "label": "Gann Anchor Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 438.5,
+            "color": "white",
+            "label": "Gann Anchor High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 170.6963766937256,
+            "color": "red",
+            "label": "Stop (below sweep)"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 214.24700622558595,
+            "color": "green",
+            "label": "TP1: 2\u00d71 Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 438.5,
+            "color": "lime",
+            "label": "TP3: Structural High"
+          }
+        ],
+        "symbol": "LRCX",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "REGULAR_BULLISH",
+        "low1_price": 184.24,
+        "low1_rsi": 30.35,
+        "low2_price": 171.53,
+        "low2_rsi": 39.12,
+        "entry_price": 197.43,
+        "stop_price": 170.67,
+        "target_1": 214.39,
+        "target_2": 220.82,
+        "target_3": 231.54,
+        "risk_reward": 0.63,
+        "gates_cleared": 2,
+        "max_gates": 4,
+        "thesis": "REGULAR BULLISH: Price 184.24\u2192171.53 (LL), RSI 30.3\u219239.1 (HL). RSI=39.1 . Entry 197.43, stop 170.67, TP1 214.39, R:R 0.63.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 171.52999877929688,
+            "color": "yellow",
+            "label": "REGULAR_BULLISH \u2014 RSI 39"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 170.6723487854004,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 214.38999938964844,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "LRCX",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "GANN",
+    "top_pattern_gates": 3,
+    "news_signals": [
+      {
+        "title": "Lam Research Corporation Announces $25 Billion Share Repurchase Authorization and Declares Quarterly Dividend - Lam Research Newsroom",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "LRCX: Record revenue and earnings, with December-quarter guidance for $8.60B revenue - TradingView",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583732"
+  },
+  {
+    "ticker": "ARM",
+    "name": "ARM Holdings",
+    "score": 5,
+    "max": 12,
+    "signals": [
+      "RSI oversold on WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "A/D rising \u2014 institutions loading",
+      "\ud83d\ude80 Testing Resistance: $192.21",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 188.85,
+      "ma50": 194.53,
+      "ma200": 238.1,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [
+      "\ud83d\ude80 Testing Resistance: $192.21",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "HIDDEN_BULLISH",
+        "low1_price": 143.55,
+        "low1_rsi": 42.2,
+        "low2_price": 148.69,
+        "low2_rsi": 39.31,
+        "entry_price": 188.85,
+        "stop_price": 147.95,
+        "target_1": 165.39,
+        "target_2": 170.35,
+        "target_3": 178.62,
+        "risk_reward": -0.57,
+        "gates_cleared": 1,
+        "max_gates": 4,
+        "thesis": "HIDDEN BULLISH: Price 143.55\u2192148.69 (HL), RSI 42.2\u219239.3 (LL). RSI=39.3 . Entry 188.85, stop 147.95, TP1 165.39, R:R -0.57.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 148.69000244140625,
+            "color": "yellow",
+            "label": "HIDDEN_BULLISH \u2014 RSI 39"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 147.94655242919922,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 165.38999938964844,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "ARM",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "DIVERGENCE",
+    "top_pattern_gates": 1,
+    "news_signals": [
+      {
+        "title": "Arm Shares Fall as Third-Quarter Outlook Offers Limited Upside Despite Earnings Beat - Yahoo Finance",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583734"
+  },
+  {
+    "ticker": "AAPL",
+    "name": "Apple Inc",
+    "score": 5,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY",
+      "\u2705 Golden Cross active",
+      "\u2705 Above 200MA",
+      "\ud83d\udccd Near Support: $323.20",
+      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
+    ],
+    "ma": {
+      "price": 328.38,
+      "ma50": 345.54,
+      "ma200": 310.26,
+      "ma_signal": "\u2705 Above 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83d\udccd Near Support: $323.20",
+      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "FVG",
+        "direction": "LONG",
+        "fvg_top": 307.0,
+        "fvg_bottom": 296.5899963378906,
+        "midpoint": 301.7949981689453,
+        "size_pct": 3.373,
+        "bars_ago": 117,
+        "entry_price": 301.79,
+        "stop_price": 296.29,
+        "target_1": 322.35,
+        "target_2": 337.7,
+        "target_3": 354.59,
+        "risk_reward": 3.74,
+        "gates_cleared": 3,
+        "max_gates": 9,
+        "thesis": "Bullish FVG 296.59\u2013307.00 (3.373%). Fresh (117 bars ago), unfilled. Entry midpoint 301.79.",
+        "drawings": [
+          {
+            "type": "rectangle",
+            "top": 307.0,
+            "bottom": 296.5899963378906,
+            "color": "cyan",
+            "label": "FVG Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 301.7949981689453,
+            "color": "cyan",
+            "label": "FVG Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 296.2934063415527,
+            "color": "red",
+            "label": "FVG Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 322.35,
+            "color": "green",
+            "label": "FVG TP1"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 337.70000000000005,
+            "color": "lime",
+            "label": "FVG TP2"
+          }
+        ],
+        "symbol": "AAPL",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "HIDDEN_BULLISH",
+        "low1_price": 340.56,
+        "low1_rsi": 52.61,
+        "low2_price": 343.72,
+        "low2_rsi": 46.87,
+        "entry_price": 328.39,
+        "stop_price": 342.0,
+        "target_1": 354.7,
+        "target_2": 365.34,
+        "target_3": 383.08,
+        "risk_reward": 0.0,
+        "gates_cleared": 1,
+        "max_gates": 4,
+        "thesis": "HIDDEN BULLISH: Price 340.56\u2192343.72 (HL), RSI 52.6\u219246.9 (LL). RSI=46.9 . Entry 328.39, stop 342.00, TP1 354.70, R:R 0.0.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 343.7200012207031,
+            "color": "yellow",
+            "label": "HIDDEN_BULLISH \u2014 RSI 47"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 342.0014012145996,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 354.70001220703125,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "AAPL",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "FVG",
+    "top_pattern_gates": 3,
+    "news_signals": [],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583738"
+  },
+  {
+    "ticker": "AMZN",
+    "name": "Amazon.com",
+    "score": 5,
+    "max": 12,
+    "signals": [
+      "\u2705 Golden Cross active",
+      "\u2705 Above 200MA",
+      "A/D rising \u2014 institutions loading",
+      "\ud83d\udcd0 Fib 38.2%: $257.78"
+    ],
+    "ma": {
+      "price": 259.38,
+      "ma50": 256.39,
+      "ma200": 249.48,
+      "ma_signal": "\u2705 Above 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [
+      "\ud83d\udcd0 Fib 38.2%: $257.78"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "HIDDEN_BULLISH",
+        "low1_price": 235.96,
+        "low1_rsi": 48.64,
+        "low2_price": 249.19,
+        "low2_rsi": 46.69,
+        "entry_price": 259.36,
+        "stop_price": 247.94,
+        "target_1": 261.56,
+        "target_2": 269.41,
+        "target_3": 282.48,
+        "risk_reward": 0.19,
+        "gates_cleared": 1,
+        "max_gates": 4,
+        "thesis": "HIDDEN BULLISH: Price 235.96\u2192249.19 (HL), RSI 48.6\u219246.7 (LL). RSI=46.7 . Entry 259.36, stop 247.94, TP1 261.56, R:R 0.19.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 249.19000244140625,
+            "color": "yellow",
+            "label": "HIDDEN_BULLISH \u2014 RSI 47"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 247.94405242919922,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 261.55999755859375,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "AMZN",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "DIVERGENCE",
+    "top_pattern_gates": 1,
+    "news_signals": [
+      {
+        "title": "Amazon.com Inc (AMZN) (Q2 2026) Earnings Call Highlights: Record Revenue and AWS Acceleration ... - Yahoo Finance",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583743"
+  },
+  {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "score": 5,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "A/D rising \u2014 institutions loading"
+    ],
+    "ma": {
+      "price": 60.43,
+      "ma50": 63.1,
+      "ma200": 77.82,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [],
+    "top_pattern": "NONE",
+    "top_pattern_gates": 0,
+    "news_signals": [
+      {
+        "title": "Netflix posts third-quarter earnings beat, but shares fall on advertising and revenue guidance - CNBC",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "Netflix Cut Its Ad Revenue Forecast by $300 Million. Does That Matter More Than Its Earnings Beat? - The Motley Fool",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583745"
+  },
+  {
+    "ticker": "NOW",
+    "name": "ServiceNow",
+    "score": 5,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "A/D rising \u2014 institutions loading"
+    ],
+    "ma": {
+      "price": 79.0,
+      "ma50": 109.18,
+      "ma200": 111.36,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "REGULAR_BULLISH",
+        "low1_price": 97.0,
+        "low1_rsi": 31.01,
+        "low2_price": 86.85,
+        "low2_rsi": 32.08,
+        "entry_price": 78.97,
+        "stop_price": 86.42,
+        "target_1": 94.57,
+        "target_2": 97.41,
+        "target_3": 102.14,
+        "risk_reward": 0.0,
+        "gates_cleared": 3,
+        "max_gates": 4,
+        "thesis": "REGULAR BULLISH: Price 97.00\u219286.85 (LL), RSI 31.0\u219232.1 (HL). RSI=32.1 . Entry 78.97, stop 86.42, TP1 94.57, R:R 0.0.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 86.8499984741211,
+            "color": "yellow",
+            "label": "REGULAR_BULLISH \u2014 RSI 32"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 86.41574848175048,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 94.56999969482422,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "NOW",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "GANN",
+        "direction": "LONG",
+        "anchor_low": 74.24,
+        "anchor_low_bar": 124,
+        "anchor_high": 159.5,
+        "anchor_high_bar": 87,
+        "atr": 3.68,
+        "bull_angle_now": 77.92,
+        "bear_angle_now": 19.7,
+        "intersection_price": -271.26,
+        "bars_to_intersection": -94.9,
+        "liquidity_sweep": true,
+        "confluence": "4/5",
+        "entry_price": 77.92,
+        "stop_price": 74.02,
+        "target_1": 81.6,
+        "target_2": 84.15,
+        "target_3": 159.5,
+        "risk_reward": 0.94,
+        "gates_cleared": 3,
+        "max_gates": 5,
+        "thesis": "Gann 1\u00d71 dual-anchor: bullish from structural low 74.24 + bearish from high 159.50. Price-Time square at -271.26 (in -95 bars). ATR=3.68. Liquidity swept \u2014 hidden demand. Confluence 4/5. Entry at bull angle 77.92, stop 74.02 (below sweep). TP1 at 2\u00d71 angle 81.60, TP2 84.15, TP3 structural high 159.50.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 77.91899833679199,
+            "color": "cyan",
+            "label": "Gann 1\u00d71 Bull Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 19.697982025146473,
+            "color": "orange",
+            "label": "Gann 1\u00d71 Bear Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": -271.2645509719849,
+            "color": "yellow",
+            "label": "Gann Square Point (-95 bars)"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 74.23999786376953,
+            "color": "white",
+            "label": "Gann Anchor Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 159.5,
+            "color": "white",
+            "label": "Gann Anchor High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 74.01727787017822,
+            "color": "red",
+            "label": "Stop (below sweep)"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 81.59799880981446,
+            "color": "green",
+            "label": "TP1: 2\u00d71 Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 159.5,
+            "color": "lime",
+            "label": "TP3: Structural High"
+          }
+        ],
+        "symbol": "NOW",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "DIVERGENCE",
+    "top_pattern_gates": 3,
+    "news_signals": [
+      {
+        "title": "Trump made a fortune in crypto. Now billions in family wealth are evaporating - CNBC",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "NOW Q2 Earnings Beat Estimates, Revenues Rise on Subscription Growth - TradingView",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583748"
+  },
+  {
+    "ticker": "AMD",
+    "name": "Advanced Micro Devices",
+    "score": 4,
+    "max": 12,
+    "signals": [
+      "\u2705 Golden Cross active",
+      "\u2705 Above 200MA",
+      "A/D rising \u2014 institutions loading",
+      "\ud83d\udcd0 Fib 50.0%: $507.12",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 500.19,
+      "ma50": 496.05,
+      "ma200": 450.75,
+      "ma_signal": "\u2705 Above 200MA",
+      "cross": "\u2705 Golden Cross active"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [
+      "\ud83d\udcd0 Fib 50.0%: $507.12",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [],
+    "top_pattern": "NONE",
+    "top_pattern_gates": 0,
+    "news_signals": [],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583750"
+  },
+  {
+    "ticker": "TSM",
+    "name": "Taiwan Semiconductor",
+    "score": 4,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 354.9,
+      "ma50": 385.41,
+      "ma200": 401.84,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "GANN",
+        "direction": "LONG",
+        "anchor_low": 317.3,
+        "anchor_low_bar": 123,
+        "anchor_high": 487.47,
+        "anchor_high_bar": 73,
+        "atr": 13.41,
+        "bull_angle_now": 344.11,
+        "bear_angle_now": -209.62,
+        "intersection_price": -911.35,
+        "bars_to_intersection": -93.7,
+        "liquidity_sweep": true,
+        "confluence": "4/5",
+        "entry_price": 344.11,
+        "stop_price": 316.35,
+        "target_1": 370.92,
+        "target_2": 371.64,
+        "target_3": 487.47,
+        "risk_reward": 0.97,
+        "gates_cleared": 3,
+        "max_gates": 5,
+        "thesis": "Gann 1\u00d71 dual-anchor: bullish from structural low 317.30 + bearish from high 487.47. Price-Time square at -911.35 (in -94 bars). ATR=13.41. Liquidity swept \u2014 hidden demand. Confluence 4/5. Entry at bull angle 344.11, stop 316.35 (below sweep). TP1 at 2\u00d71 angle 370.92, TP2 371.64, TP3 structural high 487.47.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 344.11098022460936,
+            "color": "cyan",
+            "label": "Gann 1\u00d71 Bull Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": -209.61580200195306,
+            "color": "orange",
+            "label": "Gann 1\u00d71 Bear Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": -911.3536346435546,
+            "color": "yellow",
+            "label": "Gann Square Point (-94 bars)"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 317.29998779296875,
+            "color": "white",
+            "label": "Gann Anchor Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 487.4700012207031,
+            "color": "white",
+            "label": "Gann Anchor High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 316.3480878295898,
+            "color": "red",
+            "label": "Stop (below sweep)"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 370.92197265625,
+            "color": "green",
+            "label": "TP1: 2\u00d71 Angle"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 487.4700012207031,
+            "color": "lime",
+            "label": "TP3: Structural High"
+          }
+        ],
+        "symbol": "TSM",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "REGULAR_BULLISH",
+        "low1_price": 351.19,
+        "low1_rsi": 36.24,
+        "low2_price": 318.48,
+        "low2_rsi": 43.05,
+        "entry_price": 354.84,
+        "stop_price": 316.89,
+        "target_1": 381.87,
+        "target_2": 393.33,
+        "target_3": 412.42,
+        "risk_reward": 0.71,
+        "gates_cleared": 2,
+        "max_gates": 4,
+        "thesis": "REGULAR BULLISH: Price 351.19\u2192318.48 (LL), RSI 36.2\u219243.0 (HL). RSI=43.0 . Entry 354.84, stop 316.89, TP1 381.87, R:R 0.71.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 318.4800109863281,
+            "color": "yellow",
+            "label": "REGULAR_BULLISH \u2014 RSI 43"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 316.88761093139647,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 381.8699951171875,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "TSM",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "GANN",
+    "top_pattern_gates": 3,
+    "news_signals": [
+      {
+        "title": "TSMC posts record profit for a sixth straight quarter, beating estimates on AI boom - CNBC",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583753"
+  },
+  {
+    "ticker": "KLAC",
+    "name": "KLA Corporation",
+    "score": 4,
+    "max": 12,
+    "signals": [
+      "RSI oversold on WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 149.05,
+      "ma50": 152.43,
+      "ma200": 181.33,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u26a0\ufe0f A/D declining"
+    },
+    "patterns": [
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "BUY",
+    "conviction": "MEDIUM",
+    "v2_patterns": [
+      {
+        "pattern": "CHOCH",
+        "direction": "LONG",
+        "sweep_low": 122.39,
+        "choch_level": 151.33,
+        "displacement_high": 156.9,
+        "fib_50": 139.64,
+        "fib_618": 143.72,
+        "entry_type": "OB_AGGRESSIVE",
+        "entry_price": 138.44,
+        "stop_price": 122.27,
+        "target_1": 156.9,
+        "target_2": 167.25,
+        "target_3": 177.61,
+        "risk_reward": 1.14,
+        "gates_cleared": 4,
+        "max_gates": 5,
+        "thesis": "Bullish CHoCH: liquidity swept at 122.39. Body close above internal high 151.33 \u2014 wick rejection not accepted. Displacement to 156.90. 50% discount line at 139.64. OB aggressive entry 138.44. Stop 1 tick below sweep low 122.27. TP1=156.90 (disp high), TP2=167.25 (ext liq), TP3=177.61 (HTF POI).",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 151.3300018310547,
+            "color": "yellow",
+            "label": "CHoCH Level"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 122.38999938964844,
+            "color": "red",
+            "label": "Sweep Low"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 139.6449966430664,
+            "color": "blue",
+            "label": "50% Discount Line"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 143.71717599487306,
+            "color": "cyan",
+            "label": "61.8% FVG Zone"
+          },
+          {
+            "type": "rectangle",
+            "top": 139.6449966430664,
+            "bottom": 122.38999938964844,
+            "color": "green",
+            "label": "Discount Zone"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 138.44000244140625,
+            "color": "lime",
+            "label": "CHoCH Entry"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 122.26760939025878,
+            "color": "red",
+            "label": "Hard Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 156.89999389648438,
+            "color": "green",
+            "label": "TP1 Disp High"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 167.25299224853515,
+            "color": "green",
+            "label": "TP2 Ext Liq"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 177.60599060058593,
+            "color": "lime",
+            "label": "TP3 HTF POI"
+          }
+        ],
+        "symbol": "KLAC",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      },
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "REGULAR_BULLISH",
+        "low1_price": 128.17,
+        "low1_rsi": 35.05,
+        "low2_price": 122.39,
+        "low2_rsi": 44.78,
+        "entry_price": 149.05,
+        "stop_price": 121.78,
+        "target_1": 156.9,
+        "target_2": 161.61,
+        "target_3": 169.45,
+        "risk_reward": 0.29,
+        "gates_cleared": 2,
+        "max_gates": 4,
+        "thesis": "REGULAR BULLISH: Price 128.17\u2192122.39 (LL), RSI 35.0\u219244.8 (HL). RSI=44.8 . Entry 149.05, stop 121.78, TP1 156.90, R:R 0.29.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 122.38999938964844,
+            "color": "yellow",
+            "label": "REGULAR_BULLISH \u2014 RSI 45"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 121.7780493927002,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 156.89999389648438,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "KLAC",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "CHOCH",
+    "top_pattern_gates": 4,
+    "news_signals": [
+      {
+        "title": "After A Punishing July, KLA Stock Is Now A Buy (Rating Upgrade) - Seeking Alpha",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "Is KLA (KLAC) Undervalued On Its Earnings Beat And AI Driven Guidance? - Yahoo Finance",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      },
+      {
+        "title": "KLA Corp (KLAC) Q4 2026 Earnings Call Highlights: Record Revenue and Strategic Growth Amid Challenges - GuruFocus",
+        "source": "News",
+        "score": 2,
+        "bull": true
+      }
+    ],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583755"
+  },
+  {
+    "ticker": "SMCI",
+    "name": "Super Micro Computer",
+    "score": 3,
+    "max": 12,
+    "signals": [
+      "RSI oversold on DAILY, WEEKLY",
+      "\u26a0\ufe0f Below 200MA",
+      "A/D rising \u2014 institutions loading",
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "ma": {
+      "price": 24.85,
+      "ma50": 28.68,
+      "ma200": 31.62,
+      "ma_signal": "\u26a0\ufe0f Below 200MA"
+    },
+    "ad": {
+      "signal": "\u2705 Institutions accumulating"
+    },
+    "patterns": [
+      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
+    ],
+    "fundamentals": {},
+    "buy_rating": "WATCH",
+    "conviction": "LOW",
+    "v2_patterns": [
+      {
+        "pattern": "DIVERGENCE",
+        "direction": "LONG",
+        "divergence_type": "REGULAR_BULLISH",
+        "low1_price": 21.02,
+        "low1_rsi": 38.13,
+        "low2_price": 20.76,
+        "low2_rsi": 42.08,
+        "entry_price": 24.86,
+        "stop_price": 20.66,
+        "target_1": 24.09,
+        "target_2": 24.81,
+        "target_3": 26.02,
+        "risk_reward": -0.18,
+        "gates_cleared": 2,
+        "max_gates": 4,
+        "thesis": "REGULAR BULLISH: Price 21.02\u219220.76 (LL), RSI 38.1\u219242.1 (HL). RSI=42.1 . Entry 24.86, stop 20.66, TP1 24.09, R:R -0.18.",
+        "drawings": [
+          {
+            "type": "horizontal_line",
+            "price": 20.760000228881836,
+            "color": "yellow",
+            "label": "REGULAR_BULLISH \u2014 RSI 42"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 20.656200227737425,
+            "color": "red",
+            "label": "Divergence Stop"
+          },
+          {
+            "type": "horizontal_line",
+            "price": 24.09000015258789,
+            "color": "green",
+            "label": "Div TP1"
+          }
+        ],
+        "symbol": "SMCI",
+        "position_size_pct": 7.0,
+        "position_size_usd": 12810
+      }
+    ],
+    "top_pattern": "DIVERGENCE",
+    "top_pattern_gates": 2,
+    "news_signals": [],
+    "market": "US",
+    "savedAt": "2026-12-17T19:17:58.583757"
+  },
+  {
     "ticker": "AMD",
     "name": "Advanced Micro Devices",
     "score": 8,
@@ -74837,2053 +76725,5 @@
     "news_signals": [],
     "market": "US",
     "savedAt": "2026-12-11T09:50:48.344219"
-  },
-  {
-    "ticker": "INTC",
-    "name": "Intel Corporation",
-    "score": 6,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "A/D rising \u2014 institutions loading",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 53.28,
-      "ma50": 75.59,
-      "ma200": 88.28,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u2705 Institutions accumulating"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "CHOCH",
-        "direction": "LONG",
-        "sweep_low": 49.16,
-        "choch_level": 59.77,
-        "displacement_high": 63.09,
-        "fib_50": 56.12,
-        "fib_618": 57.77,
-        "entry_type": "OB_AGGRESSIVE",
-        "entry_price": 54.31,
-        "stop_price": 49.11,
-        "target_1": 63.09,
-        "target_2": 67.27,
-        "target_3": 71.45,
-        "risk_reward": 1.69,
-        "gates_cleared": 4,
-        "max_gates": 5,
-        "thesis": "Bullish CHoCH: liquidity swept at 49.16. Body close above internal high 59.77 \u2014 wick rejection not accepted. Displacement to 63.09. 50% discount line at 56.12. OB aggressive entry 54.31. Stop 1 tick below sweep low 49.11. TP1=63.09 (disp high), TP2=67.27 (ext liq), TP3=71.45 (HTF POI).",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 59.77000045776367,
-            "color": "yellow",
-            "label": "CHoCH Level"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 49.15999984741211,
-            "color": "red",
-            "label": "Sweep Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 56.125,
-            "color": "blue",
-            "label": "50% Discount Line"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 57.76874003601074,
-            "color": "cyan",
-            "label": "61.8% FVG Zone"
-          },
-          {
-            "type": "rectangle",
-            "top": 56.125,
-            "bottom": 49.15999984741211,
-            "color": "green",
-            "label": "Discount Zone"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 54.310001373291016,
-            "color": "lime",
-            "label": "CHoCH Entry"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 49.1108398475647,
-            "color": "red",
-            "label": "Hard Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 63.09000015258789,
-            "color": "green",
-            "label": "TP1 Disp High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 67.26900024414063,
-            "color": "green",
-            "label": "TP2 Ext Liq"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 71.44800033569337,
-            "color": "lime",
-            "label": "TP3 HTF POI"
-          }
-        ],
-        "symbol": "INTC",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 51.51,
-        "low1_rsi": 25.72,
-        "low2_price": 49.16,
-        "low2_rsi": 39.83,
-        "entry_price": 53.28,
-        "stop_price": 48.91,
-        "target_1": 63.92,
-        "target_2": 65.84,
-        "target_3": 69.03,
-        "risk_reward": 2.44,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 51.51\u219249.16 (LL), RSI 25.7\u219239.8 (HL). RSI=39.8 . Entry 53.28, stop 48.91, TP1 63.92, R:R 2.44.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 49.15999984741211,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 40"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 48.91419984817505,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 63.91999816894531,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "INTC",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "CHOCH",
-    "top_pattern_gates": 4,
-    "news_signals": [
-      {
-        "title": "Intel's Q2 Earnings Will Impress (Upgrade) (NASDAQ:INTC) - Seeking Alpha",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      }
-    ],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344222"
-  },
-  {
-    "ticker": "GOOGL",
-    "name": "Alphabet (Google)",
-    "score": 6,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 271.98,
-      "ma50": 306.46,
-      "ma200": 335.22,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "CHOCH",
-        "direction": "LONG",
-        "sweep_low": 262.73,
-        "choch_level": 295.43,
-        "displacement_high": 301.68,
-        "fib_50": 282.21,
-        "fib_618": 286.8,
-        "entry_type": "OB_AGGRESSIVE",
-        "entry_price": 281.6,
-        "stop_price": 262.47,
-        "target_1": 301.68,
-        "target_2": 313.36,
-        "target_3": 325.05,
-        "risk_reward": 1.05,
-        "gates_cleared": 4,
-        "max_gates": 5,
-        "thesis": "Bullish CHoCH: liquidity swept at 262.73. Body close above internal high 295.43 \u2014 wick rejection not accepted. Displacement to 301.68. 50% discount line at 282.21. OB aggressive entry 281.60. Stop 1 tick below sweep low 262.47. TP1=301.68 (disp high), TP2=313.36 (ext liq), TP3=325.05 (HTF POI).",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 295.42999267578125,
-            "color": "yellow",
-            "label": "CHoCH Level"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 262.7300109863281,
-            "color": "red",
-            "label": "Sweep Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 282.2050018310547,
-            "color": "blue",
-            "label": "50% Discount Line"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 286.80109967041017,
-            "color": "cyan",
-            "label": "61.8% FVG Zone"
-          },
-          {
-            "type": "rectangle",
-            "top": 282.2050018310547,
-            "bottom": 262.7300109863281,
-            "color": "green",
-            "label": "Discount Zone"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 281.6000061035156,
-            "color": "lime",
-            "label": "CHoCH Entry"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 262.4672809753418,
-            "color": "red",
-            "label": "Hard Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 301.67999267578125,
-            "color": "green",
-            "label": "TP1 Disp High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 313.3649871826172,
-            "color": "green",
-            "label": "TP2 Ext Liq"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 325.04998168945315,
-            "color": "lime",
-            "label": "TP3 HTF POI"
-          }
-        ],
-        "symbol": "GOOGL",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 277.07,
-        "low1_rsi": 29.91,
-        "low2_price": 262.73,
-        "low2_rsi": 38.33,
-        "entry_price": 271.98,
-        "stop_price": 261.42,
-        "target_1": 301.68,
-        "target_2": 310.73,
-        "target_3": 325.81,
-        "risk_reward": 2.81,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 277.07\u2192262.73 (LL), RSI 29.9\u219238.3 (HL). RSI=38.3 . Entry 271.98, stop 261.42, TP1 301.68, R:R 2.81.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 262.7300109863281,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 38"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 261.41636093139647,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 301.67999267578125,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "GOOGL",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "CHOCH",
-    "top_pattern_gates": 4,
-    "news_signals": [
-      {
-        "title": "Google Stock Soars On Q1 Earnings As Analysts Trumpet 'Full Stack' AI Platform - Investor's Business Daily",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      },
-      {
-        "title": "Google Earnings Beat. Cloud Capex Boom To Hit Free Cash Flow. - Investor's Business Daily",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      },
-      {
-        "title": "Google\u2019s AI deal with the Pentagon has sparked employee backlash. But don't expect a repeat of Project Maven - Fortune",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      },
-      {
-        "title": "Pentagon inks deal with Google for AI services - NBC News",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      }
-    ],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344225"
-  },
-  {
-    "ticker": "ARKQ",
-    "name": "ARK Autonomous Tech ETF",
-    "score": 6,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "A/D rising \u2014 institutions loading",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 98.82,
-      "ma50": 109.78,
-      "ma200": 121.1,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u2705 Institutions accumulating"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "ELLIOTT_WAVE",
-        "direction": "LONG",
-        "w1_origin": 98.24,
-        "w1_peak": 113.17,
-        "w1_length": 14.93,
-        "wave_a_low": 90.5,
-        "wave_b_high": 100.42,
-        "wave_c_target": 77.75,
-        "fib_618": 103.94,
-        "fib_500": 105.7,
-        "c_equals_a": false,
-        "entry_price": 103.94,
-        "stop_price": 98.19,
-        "target_1": 113.17,
-        "target_2": 122.4,
-        "target_3": 137.33,
-        "risk_reward": 1.6,
-        "gates_cleared": 3,
-        "max_gates": 5,
-        "thesis": "Prechter W2\u2192W3: Wave 1 origin 98.24\u2192peak 113.17 (+15.2%, 5-wave validated). Wave 2 ABC: A low=90.50, B high=100.42, C=A target=77.75. Near 61.8% zone. Entry at 61.8% 103.94, hard stop at Wave 1 origin 98.19. TP1=113.17 (100%), TP2=122.40 (161.8%), TP3=137.33 (261.8%).",
-        "drawings": [
-          {
-            "type": "text",
-            "price": 98.23999786376953,
-            "label": "W1 Origin",
-            "color": "white"
-          },
-          {
-            "type": "text",
-            "price": 113.16999816894531,
-            "label": "\u2460 Peak",
-            "color": "white"
-          },
-          {
-            "type": "text",
-            "price": 90.5,
-            "label": "A",
-            "color": "orange"
-          },
-          {
-            "type": "text",
-            "price": 100.4209976196289,
-            "label": "B",
-            "color": "orange"
-          },
-          {
-            "type": "text",
-            "price": 77.7509994506836,
-            "label": "C (proj)",
-            "color": "orange"
-          },
-          {
-            "type": "rectangle",
-            "top": 103.94325798034669,
-            "bottom": 102.90382540054321,
-            "color": "cyan",
-            "label": "Entry Zone 61.8%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 103.94325798034669,
-            "color": "cyan",
-            "label": "61.8% Entry"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 105.70499801635742,
-            "color": "blue",
-            "label": "50% Support"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 98.19087786483765,
-            "color": "red",
-            "label": "\u26d4 W1 Origin / Hard Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 113.16999816894531,
-            "color": "green",
-            "label": "TP1: 100% W1 Peak"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 122.39673835754394,
-            "color": "lime",
-            "label": "TP2: 161.8% Extension"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 137.32673866271972,
-            "color": "white",
-            "label": "TP3: 261.8% Runner"
-          }
-        ],
-        "symbol": "ARKQ",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "FIBONACCI",
-        "direction": "LONG",
-        "swing_low": 97.45,
-        "swing_high": 102.35,
-        "move_pct": 5.03,
-        "golden_pocket_top": 99.32,
-        "golden_pocket_bot": 99.16,
-        "fib_786_stop": 98.5,
-        "ext_1272": 103.68,
-        "ext_1618": 105.38,
-        "ext_2618": 110.28,
-        "in_pocket": false,
-        "entry_price": 99.24,
-        "stop_price": 98.4,
-        "target_1": 102.35,
-        "target_2": 105.38,
-        "target_3": 110.28,
-        "risk_reward": 3.68,
-        "gates_cleared": 2,
-        "max_gates": 4,
-        "thesis": "Fibonacci golden pocket 61.8%\u201365%: swing 97.45\u2192102.35 (+5.0%). Golden pocket 99.16\u201399.32. Approaching zone. Entry 99.24, stop below 78.6% at 98.40. TP1 prior high 102.35, TP2 161.8% 105.38, TP3 261.8% 110.28.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 102.3499984741211,
-            "color": "white",
-            "label": "0% Swing High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 100.47819789123535,
-            "color": "gray",
-            "label": "38.2%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 99.89999771118164,
-            "color": "gray",
-            "label": "50.0%"
-          },
-          {
-            "type": "rectangle",
-            "top": 99.32179753112793,
-            "bottom": 99.16499748229981,
-            "color": "gold",
-            "label": "Golden Pocket 61.8\u201365%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 99.32179753112793,
-            "color": "gold",
-            "label": "61.8% Entry Top"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 99.16499748229981,
-            "color": "gold",
-            "label": "65.0% Entry Bot"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 98.49859727478028,
-            "color": "red",
-            "label": "78.6% Invalidation"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 97.44999694824219,
-            "color": "white",
-            "label": "100% Swing Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 102.3499984741211,
-            "color": "green",
-            "label": "TP1: Prior High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 105.37819941711426,
-            "color": "lime",
-            "label": "TP2: 161.8%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 110.27820094299317,
-            "color": "white",
-            "label": "TP3: 261.8%"
-          }
-        ],
-        "symbol": "ARKQ",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 98.24,
-        "low1_rsi": 35.95,
-        "low2_price": 89.89,
-        "low2_rsi": 42.79,
-        "entry_price": 98.82,
-        "stop_price": 89.44,
-        "target_1": 107.89,
-        "target_2": 111.13,
-        "target_3": 116.52,
-        "risk_reward": 0.97,
-        "gates_cleared": 2,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 98.24\u219289.89 (LL), RSI 36.0\u219242.8 (HL). RSI=42.8 . Entry 98.82, stop 89.44, TP1 107.89, R:R 0.97.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 89.88999938964844,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 43"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 89.44054939270019,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 107.88999938964844,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "ARKQ",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "ELLIOTT_WAVE",
-    "top_pattern_gates": 3,
-    "news_signals": [
-      {
-        "title": "TSLA Stock Rebounds Premarket After Q2 Rout \u2014 Cathie Wood Bought The Dip, Retail Influencer Sees SpaceX Merger Reveal In 3 Weeks - TradingView",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      }
-    ],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344227"
-  },
-  {
-    "ticker": "NVDA",
-    "name": "NVIDIA Corporation",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udccd Near Support: $124.50",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 125.57,
-      "ma50": 186.9,
-      "ma200": 200.52,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udccd Near Support: $124.50",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 148.8,
-        "low1_rsi": 24.85,
-        "low2_price": 124.5,
-        "low2_rsi": 42.87,
-        "entry_price": 125.57,
-        "stop_price": 123.88,
-        "target_1": 159.98,
-        "target_2": 164.78,
-        "target_3": 172.78,
-        "risk_reward": 20.33,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 148.80\u2192124.50 (LL), RSI 24.8\u219242.9 (HL). RSI=42.9 . Entry 125.57, stop 123.88, TP1 159.98, R:R 20.33.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 124.5,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 43"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 123.8775,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 159.97999572753906,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "NVDA",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344230"
-  },
-  {
-    "ticker": "AMD",
-    "name": "Advanced Micro Devices",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u2705 Golden Cross active",
-      "\u26a0\ufe0f Below 200MA",
-      "A/D rising \u2014 institutions loading",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 407.45,
-      "ma50": 515.6,
-      "ma200": 444.73,
-      "ma_signal": "\u26a0\ufe0f Below 200MA",
-      "cross": "\u2705 Golden Cross active"
-    },
-    "ad": {
-      "signal": "\u2705 Institutions accumulating"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "FIBONACCI",
-        "direction": "LONG",
-        "swing_low": 370.4,
-        "swing_high": 492.77,
-        "move_pct": 33.04,
-        "golden_pocket_top": 417.15,
-        "golden_pocket_bot": 413.23,
-        "fib_786_stop": 396.59,
-        "ext_1272": 526.05,
-        "ext_1618": 568.39,
-        "ext_2618": 690.76,
-        "in_pocket": false,
-        "entry_price": 415.19,
-        "stop_price": 396.19,
-        "target_1": 492.77,
-        "target_2": 568.39,
-        "target_3": 690.76,
-        "risk_reward": 4.08,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "Fibonacci golden pocket 61.8%\u201365%: swing 370.40\u2192492.77 (+33.0%). Golden pocket 413.23\u2013417.15. Approaching zone. Entry 415.19, stop below 78.6% at 396.19. TP1 prior high 492.77, TP2 161.8% 568.39, TP3 261.8% 690.76.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 492.7699890136719,
-            "color": "white",
-            "label": "0% Swing High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 446.02465087890624,
-            "color": "gray",
-            "label": "38.2%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 431.5849914550781,
-            "color": "gray",
-            "label": "50.0%"
-          },
-          {
-            "type": "rectangle",
-            "top": 417.14533203125,
-            "bottom": 413.2294921875,
-            "color": "gold",
-            "label": "Golden Pocket 61.8\u201365%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 417.14533203125,
-            "color": "gold",
-            "label": "61.8% Entry Top"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 413.2294921875,
-            "color": "gold",
-            "label": "65.0% Entry Bot"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 396.5871728515625,
-            "color": "red",
-            "label": "78.6% Invalidation"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 370.3999938964844,
-            "color": "white",
-            "label": "100% Swing Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 492.7699890136719,
-            "color": "green",
-            "label": "TP1: Prior High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 568.3946459960937,
-            "color": "lime",
-            "label": "TP2: 161.8%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 690.7646411132813,
-            "color": "white",
-            "label": "TP3: 261.8%"
-          }
-        ],
-        "symbol": "AMD",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 402.1,
-        "low1_rsi": 38.4,
-        "low2_price": 370.4,
-        "low2_rsi": 40.84,
-        "entry_price": 407.45,
-        "stop_price": 368.55,
-        "target_1": 492.77,
-        "target_2": 507.55,
-        "target_3": 532.19,
-        "risk_reward": 2.19,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 402.10\u2192370.40 (LL), RSI 38.4\u219240.8 (HL). RSI=40.8 . Entry 407.45, stop 368.55, TP1 492.77, R:R 2.19.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 370.3999938964844,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 41"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 368.5479939270019,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 492.7699890136719,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "AMD",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "FIBONACCI",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344233"
-  },
-  {
-    "ticker": "SNDK",
-    "name": "SanDisk Corp",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "A/D rising \u2014 institutions loading",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows",
-      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
-    ],
-    "ma": {
-      "price": 85.43,
-      "ma50": 135.93,
-      "ma200": 161.55,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u2705 Institutions accumulating"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows",
-      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 100.5,
-        "low1_rsi": 26.25,
-        "low2_price": 67.02,
-        "low2_rsi": 34.74,
-        "entry_price": 85.43,
-        "stop_price": 66.68,
-        "target_1": 106.48,
-        "target_2": 109.67,
-        "target_3": 114.99,
-        "risk_reward": 1.12,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 100.50\u219267.02 (LL), RSI 26.2\u219234.7 (HL). RSI=34.7 . Entry 85.43, stop 66.68, TP1 106.48, R:R 1.12.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 67.0199966430664,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 35"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 66.68489665985108,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 106.47599792480469,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "SNDK",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344236"
-  },
-  {
-    "ticker": "KLAC",
-    "name": "KLA Corporation",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 136.25,
-      "ma50": 158.59,
-      "ma200": 181.58,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "CHOCH",
-        "direction": "LONG",
-        "sweep_low": 122.39,
-        "choch_level": 151.33,
-        "displacement_high": 156.9,
-        "fib_50": 139.64,
-        "fib_618": 143.72,
-        "entry_type": "OB_AGGRESSIVE",
-        "entry_price": 138.44,
-        "stop_price": 122.27,
-        "target_1": 156.9,
-        "target_2": 167.25,
-        "target_3": 177.61,
-        "risk_reward": 1.14,
-        "gates_cleared": 4,
-        "max_gates": 5,
-        "thesis": "Bullish CHoCH: liquidity swept at 122.39. Body close above internal high 151.33 \u2014 wick rejection not accepted. Displacement to 156.90. 50% discount line at 139.64. OB aggressive entry 138.44. Stop 1 tick below sweep low 122.27. TP1=156.90 (disp high), TP2=167.25 (ext liq), TP3=177.61 (HTF POI).",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 151.3300018310547,
-            "color": "yellow",
-            "label": "CHoCH Level"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 122.38999938964844,
-            "color": "red",
-            "label": "Sweep Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 139.6449966430664,
-            "color": "blue",
-            "label": "50% Discount Line"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 143.71717599487306,
-            "color": "cyan",
-            "label": "61.8% FVG Zone"
-          },
-          {
-            "type": "rectangle",
-            "top": 139.6449966430664,
-            "bottom": 122.38999938964844,
-            "color": "green",
-            "label": "Discount Zone"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 138.44000244140625,
-            "color": "lime",
-            "label": "CHoCH Entry"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 122.26760939025878,
-            "color": "red",
-            "label": "Hard Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 156.89999389648438,
-            "color": "green",
-            "label": "TP1 Disp High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 167.25299224853515,
-            "color": "green",
-            "label": "TP2 Ext Liq"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 177.60599060058593,
-            "color": "lime",
-            "label": "TP3 HTF POI"
-          }
-        ],
-        "symbol": "KLAC",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 128.17,
-        "low1_rsi": 35.07,
-        "low2_price": 122.39,
-        "low2_rsi": 44.79,
-        "entry_price": 136.25,
-        "stop_price": 121.78,
-        "target_1": 156.9,
-        "target_2": 161.61,
-        "target_3": 169.45,
-        "risk_reward": 1.43,
-        "gates_cleared": 2,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 128.17\u2192122.39 (LL), RSI 35.1\u219244.8 (HL). RSI=44.8 . Entry 136.25, stop 121.78, TP1 156.90, R:R 1.43.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 122.38999938964844,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 45"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 121.7780493927002,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 156.89999389648438,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "KLAC",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "CHOCH",
-    "top_pattern_gates": 4,
-    "news_signals": [
-      {
-        "title": "After A Punishing July, KLA Stock Is Now A Buy (Rating Upgrade) - Seeking Alpha",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      }
-    ],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344238"
-  },
-  {
-    "ticker": "ARM",
-    "name": "ARM Holdings",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA"
-    ],
-    "ma": {
-      "price": 152.12,
-      "ma50": 208.02,
-      "ma200": 237.11,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "FIBONACCI",
-        "direction": "LONG",
-        "swing_low": 148.7,
-        "swing_high": 165.39,
-        "move_pct": 11.22,
-        "golden_pocket_top": 155.08,
-        "golden_pocket_bot": 154.54,
-        "fib_786_stop": 152.27,
-        "ext_1272": 169.93,
-        "ext_1618": 175.7,
-        "ext_2618": 192.39,
-        "in_pocket": false,
-        "entry_price": 154.81,
-        "stop_price": 152.12,
-        "target_1": 165.39,
-        "target_2": 175.7,
-        "target_3": 192.39,
-        "risk_reward": 3.93,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "Fibonacci golden pocket 61.8%\u201365%: swing 148.70\u2192165.39 (+11.2%). Golden pocket 154.54\u2013155.08. Approaching zone. Entry 154.81, stop below 78.6% at 152.12. TP1 prior high 165.39, TP2 161.8% 175.70, TP3 261.8% 192.39.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 165.38999938964844,
-            "color": "white",
-            "label": "0% Swing High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 159.01441845703124,
-            "color": "gray",
-            "label": "38.2%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 157.0449981689453,
-            "color": "gray",
-            "label": "50.0%"
-          },
-          {
-            "type": "rectangle",
-            "top": 155.07557788085938,
-            "bottom": 154.54149780273437,
-            "color": "gold",
-            "label": "Golden Pocket 61.8\u201365%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 155.07557788085938,
-            "color": "gold",
-            "label": "61.8% Entry Top"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 154.54149780273437,
-            "color": "gold",
-            "label": "65.0% Entry Bot"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 152.27165747070313,
-            "color": "red",
-            "label": "78.6% Invalidation"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 148.6999969482422,
-            "color": "white",
-            "label": "100% Swing Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 165.38999938964844,
-            "color": "green",
-            "label": "TP1: Prior High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 175.7044208984375,
-            "color": "lime",
-            "label": "TP2: 161.8%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 192.39442333984374,
-            "color": "white",
-            "label": "TP3: 261.8%"
-          }
-        ],
-        "symbol": "ARM",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 163.13,
-        "low1_rsi": 31.04,
-        "low2_price": 143.55,
-        "low2_rsi": 42.2,
-        "entry_price": 152.12,
-        "stop_price": 142.83,
-        "target_1": 185.87,
-        "target_2": 191.45,
-        "target_3": 200.74,
-        "risk_reward": 3.63,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 163.13\u2192143.55 (LL), RSI 31.0\u219242.2 (HL). RSI=42.2 . Entry 152.12, stop 142.83, TP1 185.87, R:R 3.63.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 143.5500030517578,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 42"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 142.83225303649903,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 185.8699951171875,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "ARM",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "FIBONACCI",
-    "top_pattern_gates": 3,
-    "news_signals": [
-      {
-        "title": "Arm Holdings Q4 fiscal 2026 earnings beat on AI demand - Quartz",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      },
-      {
-        "title": "NATO unveils billions in arms deals to prove its firepower as Trump again demands Greenland - AP News",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      }
-    ],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344243"
-  },
-  {
-    "ticker": "NFLX",
-    "name": "Netflix",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA"
-    ],
-    "ma": {
-      "price": 59.99,
-      "ma50": 63.92,
-      "ma200": 78.69,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "ELLIOTT_WAVE",
-        "direction": "LONG",
-        "w1_origin": 61.39,
-        "w1_peak": 67.49,
-        "w1_length": 6.1,
-        "wave_a_low": 62.6,
-        "wave_b_high": 64.56,
-        "wave_c_target": 59.67,
-        "fib_618": 63.72,
-        "fib_500": 64.44,
-        "c_equals_a": false,
-        "entry_price": 63.72,
-        "stop_price": 61.36,
-        "target_1": 67.49,
-        "target_2": 71.26,
-        "target_3": 77.36,
-        "risk_reward": 1.6,
-        "gates_cleared": 3,
-        "max_gates": 5,
-        "thesis": "Prechter W2\u2192W3: Wave 1 origin 61.39\u2192peak 67.49 (+9.9%, 5-wave validated). Wave 2 ABC: A low=62.60, B high=64.56, C=A target=59.67. Near 61.8% zone. Entry at 61.8% 63.72, hard stop at Wave 1 origin 61.36. TP1=67.49 (100%), TP2=71.26 (161.8%), TP3=77.36 (261.8%).",
-        "drawings": [
-          {
-            "type": "text",
-            "price": 61.38999938964844,
-            "label": "W1 Origin",
-            "color": "white"
-          },
-          {
-            "type": "text",
-            "price": 67.48999786376953,
-            "label": "\u2460 Peak",
-            "color": "white"
-          },
-          {
-            "type": "text",
-            "price": 62.599998474121094,
-            "label": "A",
-            "color": "orange"
-          },
-          {
-            "type": "text",
-            "price": 64.55999755859375,
-            "label": "B",
-            "color": "orange"
-          },
-          {
-            "type": "text",
-            "price": 59.66999816894531,
-            "label": "C (proj)",
-            "color": "orange"
-          },
-          {
-            "type": "rectangle",
-            "top": 63.720198806762696,
-            "bottom": 63.082996818695065,
-            "color": "cyan",
-            "label": "Entry Zone 61.8%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 63.720198806762696,
-            "color": "cyan",
-            "label": "61.8% Entry"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 64.43999862670898,
-            "color": "blue",
-            "label": "50% Support"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 61.359304389953614,
-            "color": "red",
-            "label": "\u26d4 W1 Origin / Hard Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 67.48999786376953,
-            "color": "green",
-            "label": "TP1: 100% W1 Peak"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 71.25979692077637,
-            "color": "lime",
-            "label": "TP2: 161.8% Extension"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 77.35979539489746,
-            "color": "white",
-            "label": "TP3: 261.8% Runner"
-          }
-        ],
-        "symbol": "NFLX",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "ELLIOTT_WAVE",
-    "top_pattern_gates": 3,
-    "news_signals": [
-      {
-        "title": "Netflix posts third-quarter earnings beat, but shares fall on advertising and revenue guidance - CNBC",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      },
-      {
-        "title": "Netflix and MAPPA Strengthens Strategic Partnership, Aiming to Co-Create a World-Class Animation Studio Model - About Netflix",
-        "source": "News",
-        "score": 2,
-        "bull": true
-      }
-    ],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344246"
-  },
-  {
-    "ticker": "CRM",
-    "name": "Salesforce",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u2705 Golden Cross active",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udccd Near Support: $166.85",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 169.42,
-      "ma50": 216.03,
-      "ma200": 197.7,
-      "ma_signal": "\u26a0\ufe0f Below 200MA",
-      "cross": "\u2705 Golden Cross active"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udccd Near Support: $166.85",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 179.92,
-        "low1_rsi": 26.53,
-        "low2_price": 167.88,
-        "low2_rsi": 29.58,
-        "entry_price": 169.42,
-        "stop_price": 167.04,
-        "target_1": 200.39,
-        "target_2": 206.4,
-        "target_3": 216.42,
-        "risk_reward": 13.02,
-        "gates_cleared": 4,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 179.92\u2192167.88 (LL), RSI 26.5\u219229.6 (HL). RSI=29.6 \u2014 oversold. Entry 169.42, stop 167.04, TP1 200.39, R:R 13.02.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 167.8800048828125,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 30"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 167.04060485839844,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 200.38999938964844,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "CRM",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "FVG",
-        "direction": "LONG",
-        "fvg_top": 176.91000366210938,
-        "fvg_bottom": 164.4499969482422,
-        "midpoint": 170.68000030517578,
-        "size_pct": 7.177,
-        "bars_ago": 96,
-        "entry_price": 170.68,
-        "stop_price": 164.29,
-        "target_1": 185.76,
-        "target_2": 194.6,
-        "target_3": 204.33,
-        "risk_reward": 2.36,
-        "gates_cleared": 3,
-        "max_gates": 9,
-        "thesis": "Bullish FVG 164.45\u2013176.91 (7.177%). Fresh (96 bars ago), unfilled. Entry midpoint 170.68.",
-        "drawings": [
-          {
-            "type": "rectangle",
-            "top": 176.91000366210938,
-            "bottom": 164.4499969482422,
-            "color": "cyan",
-            "label": "FVG Zone"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 170.68000030517578,
-            "color": "cyan",
-            "label": "FVG Entry"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 164.28554695129395,
-            "color": "red",
-            "label": "FVG Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 185.75550384521486,
-            "color": "green",
-            "label": "FVG TP1"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 194.60100402832032,
-            "color": "lime",
-            "label": "FVG TP2"
-          }
-        ],
-        "symbol": "CRM",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 4,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344248"
-  },
-  {
-    "ticker": "ARKK",
-    "name": "ARK Innovation ETF",
-    "score": 5,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u2705 Golden Cross active",
-      "\u26a0\ufe0f Below 200MA",
-      "A/D rising \u2014 institutions loading",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 68.83,
-      "ma50": 78.64,
-      "ma200": 78.07,
-      "ma_signal": "\u26a0\ufe0f Below 200MA",
-      "cross": "\u2705 Golden Cross active"
-    },
-    "ad": {
-      "signal": "\u2705 Institutions accumulating"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "BUY",
-    "conviction": "MEDIUM",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 71.39,
-        "low1_rsi": 36.28,
-        "low2_price": 62.69,
-        "low2_rsi": 40.08,
-        "entry_price": 68.83,
-        "stop_price": 62.37,
-        "target_1": 75.63,
-        "target_2": 77.9,
-        "target_3": 81.68,
-        "risk_reward": 1.05,
-        "gates_cleared": 2,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 71.39\u219262.69 (LL), RSI 36.3\u219240.1 (HL). RSI=40.1 . Entry 68.83, stop 62.37, TP1 75.63, R:R 1.05.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 62.685001373291016,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 40"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 62.37157636642456,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 75.62999725341797,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "ARKK",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 2,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344251"
-  },
-  {
-    "ticker": "AVGO",
-    "name": "Broadcom",
-    "score": 4,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udcc8 Uptrend: Higher Highs & Lows",
-      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
-    ],
-    "ma": {
-      "price": 322.66,
-      "ma50": 334.46,
-      "ma200": 366.92,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udcc8 Uptrend: Higher Highs & Lows",
-      "\ud83d\udcca Bullish FVG \u2014 buy on pullback"
-    ],
-    "fundamentals": {},
-    "buy_rating": "WATCH",
-    "conviction": "LOW",
-    "v2_patterns": [
-      {
-        "pattern": "FIBONACCI",
-        "direction": "LONG",
-        "swing_low": 300.75,
-        "swing_high": 345.7,
-        "move_pct": 14.95,
-        "golden_pocket_top": 317.92,
-        "golden_pocket_bot": 316.48,
-        "fib_786_stop": 310.37,
-        "ext_1272": 357.93,
-        "ext_1618": 373.48,
-        "ext_2618": 418.43,
-        "in_pocket": false,
-        "entry_price": 317.2,
-        "stop_price": 310.06,
-        "target_1": 345.7,
-        "target_2": 373.48,
-        "target_3": 418.43,
-        "risk_reward": 3.99,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "Fibonacci golden pocket 61.8%\u201365%: swing 300.75\u2192345.70 (+14.9%). Golden pocket 316.48\u2013317.92. Approaching zone. Entry 317.20, stop below 78.6% at 310.06. TP1 prior high 345.70, TP2 161.8% 373.48, TP3 261.8% 418.43.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 345.70001220703125,
-            "color": "white",
-            "label": "0% Swing High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 328.5291075439453,
-            "color": "gray",
-            "label": "38.2%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 323.2250061035156,
-            "color": "gray",
-            "label": "50.0%"
-          },
-          {
-            "type": "rectangle",
-            "top": 317.92090466308593,
-            "bottom": 316.4825042724609,
-            "color": "gold",
-            "label": "Golden Pocket 61.8\u201365%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 317.92090466308593,
-            "color": "gold",
-            "label": "61.8% Entry Top"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 316.4825042724609,
-            "color": "gold",
-            "label": "65.0% Entry Bot"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 310.3693026123047,
-            "color": "red",
-            "label": "78.6% Invalidation"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 300.75,
-            "color": "white",
-            "label": "100% Swing Low"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 345.70001220703125,
-            "color": "green",
-            "label": "TP1: Prior High"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 373.47911975097657,
-            "color": "lime",
-            "label": "TP2: 161.8%"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 418.4291319580078,
-            "color": "white",
-            "label": "TP3: 261.8%"
-          }
-        ],
-        "symbol": "AVGO",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      },
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "HIDDEN_BULLISH",
-        "low1_price": 278.0,
-        "low1_rsi": 44.73,
-        "low2_price": 300.75,
-        "low2_rsi": 44.62,
-        "entry_price": 322.66,
-        "stop_price": 299.25,
-        "target_1": 346.06,
-        "target_2": 356.44,
-        "target_3": 373.74,
-        "risk_reward": 1.0,
-        "gates_cleared": 1,
-        "max_gates": 4,
-        "thesis": "HIDDEN BULLISH: Price 278.00\u2192300.75 (HL), RSI 44.7\u219244.6 (LL). RSI=44.6 . Entry 322.66, stop 299.25, TP1 346.06, R:R 1.0.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 300.75,
-            "color": "yellow",
-            "label": "HIDDEN_BULLISH \u2014 RSI 45"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 299.24625,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 346.05999755859375,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "AVGO",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "FIBONACCI",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344254"
-  },
-  {
-    "ticker": "TSM",
-    "name": "Taiwan Semiconductor",
-    "score": 4,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udccd Near Support: $318.48",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 324.26,
-      "ma50": 399.66,
-      "ma200": 402.69,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udccd Near Support: $318.48",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "WATCH",
-    "conviction": "LOW",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 351.19,
-        "low1_rsi": 36.25,
-        "low2_price": 318.48,
-        "low2_rsi": 43.05,
-        "entry_price": 324.26,
-        "stop_price": 316.89,
-        "target_1": 381.87,
-        "target_2": 393.33,
-        "target_3": 412.42,
-        "risk_reward": 7.81,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 351.19\u2192318.48 (LL), RSI 36.3\u219243.1 (HL). RSI=43.1 . Entry 324.26, stop 316.89, TP1 381.87, R:R 7.81.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 318.4800109863281,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 43"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 316.88761093139647,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 381.8699951171875,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "TSM",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344256"
-  },
-  {
-    "ticker": "AMAT",
-    "name": "Applied Materials",
-    "score": 4,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "\ud83d\udccd Near Support: $289.47",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 296.9,
-      "ma50": 390.16,
-      "ma200": 445.17,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u26a0\ufe0f A/D declining"
-    },
-    "patterns": [
-      "\ud83d\udccd Near Support: $289.47",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "WATCH",
-    "conviction": "LOW",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 316.95,
-        "low1_rsi": 30.47,
-        "low2_price": 289.47,
-        "low2_rsi": 40.02,
-        "entry_price": 296.9,
-        "stop_price": 288.02,
-        "target_1": 350.12,
-        "target_2": 360.62,
-        "target_3": 378.13,
-        "risk_reward": 6.0,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 316.95\u2192289.47 (LL), RSI 30.5\u219240.0 (HL). RSI=40.0 . Entry 296.90, stop 288.02, TP1 350.12, R:R 6.0.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 289.4700012207031,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 40"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 288.0226512145996,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 350.1199951171875,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "AMAT",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344259"
-  },
-  {
-    "ticker": "LRCX",
-    "name": "Lam Research",
-    "score": 4,
-    "max": 12,
-    "signals": [
-      "RSI oversold on DAILY, WEEKLY",
-      "\u26a0\ufe0f Below 200MA",
-      "A/D rising \u2014 institutions loading",
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "ma": {
-      "price": 177.87,
-      "ma50": 240.53,
-      "ma200": 280.66,
-      "ma_signal": "\u26a0\ufe0f Below 200MA"
-    },
-    "ad": {
-      "signal": "\u2705 Institutions accumulating"
-    },
-    "patterns": [
-      "\ud83d\udcc9 Downtrend: Lower Highs & Lows"
-    ],
-    "fundamentals": {},
-    "buy_rating": "WATCH",
-    "conviction": "LOW",
-    "v2_patterns": [
-      {
-        "pattern": "DIVERGENCE",
-        "direction": "LONG",
-        "divergence_type": "REGULAR_BULLISH",
-        "low1_price": 184.24,
-        "low1_rsi": 30.36,
-        "low2_price": 171.53,
-        "low2_rsi": 39.12,
-        "entry_price": 177.87,
-        "stop_price": 170.67,
-        "target_1": 214.39,
-        "target_2": 220.82,
-        "target_3": 231.54,
-        "risk_reward": 5.07,
-        "gates_cleared": 3,
-        "max_gates": 4,
-        "thesis": "REGULAR BULLISH: Price 184.24\u2192171.53 (LL), RSI 30.4\u219239.1 (HL). RSI=39.1 . Entry 177.87, stop 170.67, TP1 214.39, R:R 5.07.",
-        "drawings": [
-          {
-            "type": "horizontal_line",
-            "price": 171.52999877929688,
-            "color": "yellow",
-            "label": "REGULAR_BULLISH \u2014 RSI 39"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 170.6723487854004,
-            "color": "red",
-            "label": "Divergence Stop"
-          },
-          {
-            "type": "horizontal_line",
-            "price": 214.38999938964844,
-            "color": "green",
-            "label": "Div TP1"
-          }
-        ],
-        "symbol": "LRCX",
-        "position_size_pct": 7.0,
-        "position_size_usd": 12810
-      }
-    ],
-    "top_pattern": "DIVERGENCE",
-    "top_pattern_gates": 3,
-    "news_signals": [],
-    "market": "US",
-    "savedAt": "2026-12-11T09:50:48.344262"
   }
 ]
